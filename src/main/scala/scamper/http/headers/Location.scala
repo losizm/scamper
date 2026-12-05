@@ -39,8 +39,8 @@ class Location(response: HttpResponse) extends AnyVal:
     response.getHeaderValue("Location").map(Uri(_))
 
   /** Creates new response with Location header set to supplied value. */
-  def setLocation(value: Uri): HttpResponse =
-    response.putHeaders(Header("Location", value.toString))
+  def setLocation(value: UriParam): HttpResponse =
+    response.putHeaders(Header("Location", renderUri(value).toString))
 
   /** Creates new response with Location header removed. */
   def locationRemoved: HttpResponse =

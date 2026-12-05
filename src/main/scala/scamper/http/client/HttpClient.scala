@@ -118,7 +118,7 @@ trait HttpClient:
    *
    * @throws java.lang.IllegalArgumentException if `target` is not absolute
    */
-  def get[T](target: Uri, headers: Seq[Header] = Nil, cookies: Seq[PlainCookie] = Nil)(handler: ResponseHandler[T]): T
+  def get[T](target: UriParam, headers: Seq[HeaderParam] = Nil, cookies: Seq[PlainCookie] = Nil)(handler: ResponseHandler[T]): T
 
   /**
    * Sends POST request and passes response to handler.
@@ -133,7 +133,7 @@ trait HttpClient:
    *
    * @throws java.lang.IllegalArgumentException if `target` is not absolute
    */
-  def post[T](target: Uri, headers: Seq[Header] = Nil, cookies: Seq[PlainCookie] = Nil, body: Entity = Entity.empty)
+  def post[T](target: UriParam, headers: Seq[HeaderParam] = Nil, cookies: Seq[PlainCookie] = Nil, body: EntityParam = Entity.empty)
     (handler: ResponseHandler[T]): T
 
   /**
@@ -149,7 +149,7 @@ trait HttpClient:
    *
    * @throws java.lang.IllegalArgumentException if `target` is not absolute
    */
-  def put[T](target: Uri, headers: Seq[Header] = Nil, cookies: Seq[PlainCookie] = Nil, body: Entity = Entity.empty)
+  def put[T](target: UriParam, headers: Seq[HeaderParam] = Nil, cookies: Seq[PlainCookie] = Nil, body: EntityParam = Entity.empty)
     (handler: ResponseHandler[T]): T
 
   /**
@@ -164,7 +164,7 @@ trait HttpClient:
    *
    * @throws java.lang.IllegalArgumentException if `target` is not absolute
    */
-  def delete[T](target: Uri, headers: Seq[Header] = Nil, cookies: Seq[PlainCookie] = Nil)(handler: ResponseHandler[T]): T
+  def delete[T](target: UriParam, headers: Seq[HeaderParam] = Nil, cookies: Seq[PlainCookie] = Nil)(handler: ResponseHandler[T]): T
 
   /**
    * Connects to WebSocket server at target path and passes established session
@@ -183,7 +183,7 @@ trait HttpClient:
    * @throws scamper.http.websocket.WebSocketHandshakeFailure if WebSocket
    * handshake fails
    */
-  def websocket[T](target: Uri, headers: Seq[Header] = Nil, cookies: Seq[PlainCookie] = Nil)(application: WebSocketApplication[T]): T
+  def websocket[T](target: UriParam, headers: Seq[HeaderParam] = Nil, cookies: Seq[PlainCookie] = Nil)(application: WebSocketApplication[T]): T
 
 /** Provides factory for `HttpClient`. */
 object HttpClient:

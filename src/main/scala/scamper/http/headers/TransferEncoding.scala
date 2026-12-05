@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.TransferCoding
+import scamper.http.types.{ TransferCoding, TransferCodingParam }
 
 /** Adds standardized access to Transfer-Encoding header. */
 given toTransferEncoding[T <: HttpMessage]: Conversion[T, TransferEncoding[T]] = TransferEncoding(_)
@@ -43,11 +43,11 @@ class TransferEncoding[T <: HttpMessage](message: T) extends AnyVal:
       .map(_.map(TransferCoding.parse))
 
   /** Creates new message with Transfer-Encoding header set to supplied values. */
-  def setTransferEncoding(values: Seq[TransferCoding]): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Transfer-Encoding", values.mkString(", ")))
+  def setTransferEncoding(values: Seq[TransferCodingParam]): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Transfer-Encoding", values.map(renderTransferCoding).mkString(", ")))
 
   /** Creates new message with Transfer-Encoding header set to supplied values. */
-  def setTransferEncoding(one: TransferCoding, more: TransferCoding*): T =
+  def setTransferEncoding(one: TransferCodingParam, more: TransferCodingParam*): T =
     setTransferEncoding(one +: more)
 
   /** Creates new message with Transfer-Encoding header removed. */

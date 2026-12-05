@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.ViaType
+import scamper.http.types.{ ViaType, ViaTypeParam }
 
 /** Adds standardized access to Via header. */
 given toVia[T <: HttpMessage]: Conversion[T, Via[T]] = Via(_)
@@ -41,11 +41,11 @@ class Via[T <: HttpMessage](message: T) extends AnyVal:
     message.getHeaderValue("Via").map(ViaType.parseAll)
 
   /** Creates new message with Via header set to supplied values. */
-  def setVia(values: Seq[ViaType]): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Via", values.mkString(", ")))
+  def setVia(values: Seq[ViaTypeParam]): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Via", values.map(renderViaType).mkString(", ")))
 
   /** Creates new message with Via header set to supplied values. */
-  def setVia(one: ViaType, more: ViaType*): T =
+  def setVia(one: ViaTypeParam, more: ViaTypeParam*): T =
     setVia(one +: more)
 
   /** Creates new message with Via header removed. */

@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.CacheDirective
+import scamper.http.types.{ CacheDirective, CacheDirectiveParam }
 
 /** Adds standardized access to Cache-Control header. */
 given toCacheControl[T <: HttpMessage]: Conversion[T, CacheControl[T]] = CacheControl(_)
@@ -41,11 +41,11 @@ class CacheControl[T <: HttpMessage](message: T) extends AnyVal:
     message.getHeaderValue("Cache-Control").map(CacheDirective.parseAll)
 
   /** Creates new message with Cache-Control header set to supplied values. */
-  def setCacheControl(values: Seq[CacheDirective]): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Cache-Control", values.mkString(", ")))
+  def setCacheControl(values: Seq[CacheDirectiveParam]): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Cache-Control", values.map(renderCacheDirective).mkString(", ")))
 
   /** Creates new message with Cache-Control header set to supplied values. */
-  def setCacheControl(one: CacheDirective, more: CacheDirective*): T =
+  def setCacheControl(one: CacheDirectiveParam, more: CacheDirectiveParam*): T =
     setCacheControl(one +: more)
 
   /** Creates new message with Cache-Control header removed. */

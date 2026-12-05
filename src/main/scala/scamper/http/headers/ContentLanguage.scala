@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.LanguageTag
+import scamper.http.types.{ LanguageTag, LanguageTagParam }
 
 /** Adds standardized access to Content-Language header. */
 given toContentLanguage[T <: HttpMessage]: Conversion[T, ContentLanguage[T]] = ContentLanguage(_)
@@ -43,11 +43,11 @@ class ContentLanguage[T <: HttpMessage](message: T) extends AnyVal:
       .map(_.map(LanguageTag.parse))
 
   /** Creates new message with Content-Language header set to supplied values. */
-  def setContentLanguage(values: Seq[LanguageTag]): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Language", values.mkString(", ")))
+  def setContentLanguage(values: Seq[LanguageTagParam]): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Language", values.map(renderLanguageTag).mkString(", ")))
 
   /** Creates new message with Content-Language header set to supplied values. */
-  def setContentLanguage(one: LanguageTag, more: LanguageTag*): T =
+  def setContentLanguage(one: LanguageTagParam, more: LanguageTagParam*): T =
     setContentLanguage(one +: more)
 
   /** Creates new message with Content-Language header removed. */

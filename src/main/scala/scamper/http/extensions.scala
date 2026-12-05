@@ -31,8 +31,8 @@ extension (headers: Seq[Header])
     headers.find(_.name.equalsIgnoreCase(name))
 
   /** Gets first header with given name, or returns default if header not present. */
-  def getHeaderOrElse(name: String, default: => Header): Header =
-    getHeader(name).getOrElse(default)
+  def getHeaderOrElse(name: String, default: => HeaderParam): Header =
+    getHeader(name).getOrElse(renderHeader(default))
 
   /** Gets first header value with given name. */
   def getHeaderValue(name: String): Option[String] =

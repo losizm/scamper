@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.ProductType
+import scamper.http.types.{ ProductType, ProductTypeParam }
 
 /** Adds standardized access to User-Agent header. */
 given toUserAgent: Conversion[HttpRequest, UserAgent] = UserAgent(_)
@@ -41,11 +41,11 @@ class UserAgent(request: HttpRequest) extends AnyVal:
     request.getHeaderValue("User-Agent").map(ProductType.parseAll)
 
   /** Creates new request with User-Agent header set to supplied value. */
-  def setUserAgent(values: Seq[ProductType]): HttpRequest =
-    request.putHeaders(Header("User-Agent", values.mkString(" ")))
+  def setUserAgent(values: Seq[ProductTypeParam]): HttpRequest =
+    request.putHeaders(Header("User-Agent", values.map(renderProductType).mkString(" ")))
 
   /** Creates new request with User-Agent header set to supplied value. */
-  def setUserAgent(one: ProductType, more: ProductType*): HttpRequest =
+  def setUserAgent(one: ProductTypeParam, more: ProductTypeParam*): HttpRequest =
     setUserAgent(one +: more)
 
   /** Creates new request with User-Agent header removed. */

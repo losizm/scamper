@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.LanguageRange
+import scamper.http.types.{ LanguageRange, LanguageRangeParam }
 
 /** Adds standardized access to Accept-Language header. */
 given toAcceptLanguage: Conversion[HttpRequest, AcceptLanguage] = AcceptLanguage(_)
@@ -43,11 +43,11 @@ class AcceptLanguage(request: HttpRequest) extends AnyVal:
       .map(_.map(LanguageRange.parse))
 
   /** Creates new request with Accept-Language header set to supplied values. */
-  def setAcceptLanguage(values: Seq[LanguageRange]): HttpRequest =
-    request.putHeaders(Header("Accept-Language", values.mkString(", ")))
+  def setAcceptLanguage(values: Seq[LanguageRangeParam]): HttpRequest =
+    request.putHeaders(Header("Accept-Language", values.map(renderLanguageRange).mkString(", ")))
 
   /** Creates new request with Accept-Language header set to supplied values. */
-  def setAcceptLanguage(one: LanguageRange, more: LanguageRange*): HttpRequest =
+  def setAcceptLanguage(one: LanguageRangeParam, more: LanguageRangeParam*): HttpRequest =
     setAcceptLanguage(one +: more)
 
   /** Creates new request with Accept-Language header removed. */

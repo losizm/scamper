@@ -73,20 +73,20 @@ private class HttpClientImpl(id: Long, settings: HttpClientImpl.Settings) extend
   def send[T](request: HttpRequest)(handler: ResponseHandler[T]): T =
     resolveTargetSend(request, handler)
 
-  def get[T](target: Uri, headers: Seq[Header], cookies: Seq[PlainCookie])(handler: ResponseHandler[T]): T =
+  def get[T](target: UriParam, headers: Seq[HeaderParam], cookies: Seq[PlainCookie])(handler: ResponseHandler[T]): T =
     send(HttpRequest(Get, target, headers, cookies, Entity.empty))(handler)
 
-  def post[T](target: Uri, headers: Seq[Header], cookies: Seq[PlainCookie], body: Entity)(handler: ResponseHandler[T]): T =
+  def post[T](target: UriParam, headers: Seq[HeaderParam], cookies: Seq[PlainCookie], body: EntityParam)(handler: ResponseHandler[T]): T =
     send(HttpRequest(Post, target, headers, cookies, body))(handler)
 
-  def put[T](target: Uri, headers: Seq[Header], cookies: Seq[PlainCookie], body: Entity)(handler: ResponseHandler[T]): T =
+  def put[T](target: UriParam, headers: Seq[HeaderParam], cookies: Seq[PlainCookie], body: EntityParam)(handler: ResponseHandler[T]): T =
     send(HttpRequest(Put, target, headers, cookies, body))(handler)
 
-  def delete[T](target: Uri, headers: Seq[Header], cookies: Seq[PlainCookie])(handler: ResponseHandler[T]): T =
+  def delete[T](target: UriParam, headers: Seq[HeaderParam], cookies: Seq[PlainCookie])(handler: ResponseHandler[T]): T =
     send(HttpRequest(Delete, target, headers, cookies, Entity.empty))(handler)
 
-  def websocket[T](target: Uri, headers: Seq[Header], cookies: Seq[PlainCookie])(app: WebSocketApplication[T]): T =
-    val targetResolved = resolveWebSocketTarget(target)
+  def websocket[T](target: UriParam, headers: Seq[HeaderParam], cookies: Seq[PlainCookie])(app: WebSocketApplication[T]): T =
+    val targetResolved = resolveWebSocketTarget(renderUri(target))
 
     require(targetResolved.isAbsolute, "Absolute WebSocket URI required")
     require(targetResolved.scheme.matches("wss?"), "WebSocket scheme required")

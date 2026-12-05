@@ -42,11 +42,11 @@ class WwwAuthenticate(response: HttpResponse) extends AnyVal:
         case seq => Some(seq)
 
   /** Creates new response with WWW-Authenticate header set to supplied values. */
-  def setWwwAuthenticate(values: Seq[Challenge]): HttpResponse =
-    response.putHeaders(Header("WWW-Authenticate", values.mkString(", ")))
+  def setWwwAuthenticate(values: Seq[ChallengeParam]): HttpResponse =
+    response.putHeaders(Header("WWW-Authenticate", values.map(renderChallenge).mkString(", ")))
 
   /** Creates new response with WWW-Authenticate header set to supplied values. */
-  def setWwwAuthenticate(one: Challenge, more: Challenge*): HttpResponse =
+  def setWwwAuthenticate(one: ChallengeParam, more: ChallengeParam*): HttpResponse =
     setWwwAuthenticate(one +: more)
 
   /** Creates new response with WWW-Authenticate header removed. */

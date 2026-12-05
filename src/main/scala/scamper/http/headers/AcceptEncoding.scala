@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.ContentCodingRange
+import scamper.http.types.{ ContentCodingRange, ContentCodingRangeParam }
 
 /** Adds standardized access to Accept-Encoding header. */
 given toAcceptEncoding: Conversion[HttpRequest, AcceptEncoding] = AcceptEncoding(_)
@@ -43,11 +43,11 @@ class AcceptEncoding(request: HttpRequest) extends AnyVal:
       .map(_.map(ContentCodingRange.parse))
 
   /** Creates new request with Accept-Encoding header set to supplied values. */
-  def setAcceptEncoding(values: Seq[ContentCodingRange]): HttpRequest =
-    request.putHeaders(Header("Accept-Encoding", values.mkString(", ")))
+  def setAcceptEncoding(values: Seq[ContentCodingRangeParam]): HttpRequest =
+    request.putHeaders(Header("Accept-Encoding", values.map(renderContentCodingRange).mkString(", ")))
 
   /** Creates new request with Accept-Encoding header set to supplied values. */
-  def setAcceptEncoding(one: ContentCodingRange, more: ContentCodingRange*): HttpRequest =
+  def setAcceptEncoding(one: ContentCodingRangeParam, more: ContentCodingRangeParam*): HttpRequest =
     setAcceptEncoding(one +: more)
 
   /** Creates new request with Accept-Encoding header removed. */

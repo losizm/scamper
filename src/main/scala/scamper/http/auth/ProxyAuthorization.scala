@@ -41,8 +41,8 @@ class ProxyAuthorization(request: HttpRequest) extends AnyVal:
   /**
    * Creates new request with Proxy-Authorization header set to supplied value.
    */
-  def setProxyAuthorization(value: Credentials): HttpRequest =
-    request.putHeaders(Header("Proxy-Authorization", value.toString))
+  def setProxyAuthorization(value: CredentialsParam): HttpRequest =
+    request.putHeaders(Header("Proxy-Authorization", renderCredentials(value).toString))
 
   /** Creates new request with Proxy-Authorization header removed. */
   def proxyAuthorizationRemoved: HttpRequest =

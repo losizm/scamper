@@ -41,11 +41,11 @@ class SecWebSocketExtensions[T <: HttpMessage](message: T) extends AnyVal:
       .reduceLeftOption(_ ++ _)
 
   /** Creates new message with Sec-WebSocket-Extensions header set to supplied values. */
-  def setSecWebSocketExtensions(values: Seq[WebSocketExtension]): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Sec-WebSocket-Extensions", values.mkString(", ")))
+  def setSecWebSocketExtensions(values: Seq[WebSocketExtensionParam]): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Sec-WebSocket-Extensions", values.map(renderWebSocketExtension).mkString(", ")))
 
   /** Creates new message with Sec-WebSocket-Extensions header set to supplied values. */
-  def setSecWebSocketExtensions(one: WebSocketExtension, more: WebSocketExtension*): T =
+  def setSecWebSocketExtensions(one: WebSocketExtensionParam, more: WebSocketExtensionParam*): T =
     setSecWebSocketExtensions(one +: more)
 
   /** Creates new message with Sec-WebSocket-Extensions header removed. */

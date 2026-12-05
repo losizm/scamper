@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.MediaType
+import scamper.http.types.{ MediaType, MediaTypeParam }
 
 /** Adds standardized access to Accept-Patch header. */
 given toAcceptPatch: Conversion[HttpResponse, AcceptPatch] = AcceptPatch(_)
@@ -43,11 +43,11 @@ class AcceptPatch(response: HttpResponse) extends AnyVal:
       .map(_.map(MediaType.apply))
 
   /** Creates new response with Accept-Patch header set to supplied values. */
-  def setAcceptPatch(values: Seq[MediaType]): HttpResponse =
-    response.putHeaders(Header("Accept-Patch", values.mkString(", ")))
+  def setAcceptPatch(values: Seq[MediaTypeParam]): HttpResponse =
+    response.putHeaders(Header("Accept-Patch", values.map(renderMediaType).mkString(", ")))
 
   /** Creates new response with Accept-Patch header set to supplied values. */
-  def setAcceptPatch(one: MediaType, more: MediaType*): HttpResponse =
+  def setAcceptPatch(one: MediaTypeParam, more: MediaTypeParam*): HttpResponse =
     setAcceptPatch(one +: more)
 
   /** Creates new response with Accept-Patch header removed. */

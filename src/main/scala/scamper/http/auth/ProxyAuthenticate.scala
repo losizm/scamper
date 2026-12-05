@@ -42,11 +42,11 @@ class ProxyAuthenticate(response: HttpResponse) extends AnyVal:
         case seq => Some(seq)
 
   /** Creates new response with Proxy-Authenticate header set to supplied values. */
-  def setProxyAuthenticate(values: Seq[Challenge]): HttpResponse =
-    response.putHeaders(Header("Proxy-Authenticate", values.mkString(", ")))
+  def setProxyAuthenticate(values: Seq[ChallengeParam]): HttpResponse =
+    response.putHeaders(Header("Proxy-Authenticate", values.map(renderChallenge).mkString(", ")))
 
   /** Creates new response with Proxy-Authenticate header set to supplied values. */
-  def setProxyAuthenticate(one: Challenge, more: Challenge*): HttpResponse =
+  def setProxyAuthenticate(one: ChallengeParam, more: ChallengeParam*): HttpResponse =
     setProxyAuthenticate(one +: more)
 
   /** Creates new response with Proxy-Authenticate header removed. */

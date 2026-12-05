@@ -21,7 +21,7 @@ import java.io.File
 
 import scala.collection.mutable.ListBuffer
 
-import scamper.http.types.MediaType
+import scamper.http.types.{ MediaType, MediaTypeParam }
 
 /** Defines multipart builder. */
 class MultipartBuilder():
@@ -77,8 +77,8 @@ class MultipartBuilder():
    */
   def add(
     name: String,
-    content: PartContent,
-    contentType: Option[MediaType] = None,
+    content: PartContentParam,
+    contentType: Option[MediaTypeParam] = None,
     fileName: Option[String] = None,
     params: Map[String, String] = Map.empty[String, String]
   ): this.type =

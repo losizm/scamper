@@ -32,53 +32,65 @@ class UriBuilder(uri: Uri): //
   private var fragmentOption: Option[String]  = uri.fragmentOption
 
   /** Sets scheme. */
-  def scheme(value: String): this.type =
-    scheme(Some(value))
+  def setScheme(value: String): this.type =
+    setScheme(Some(value))
 
   /** Sets scheme. */
-  def scheme(value: Option[String]): this.type =
+  def setScheme(value: Option[String]): this.type =
     schemeOption = value.map(_.trim)
     this
 
   /** Sets authority. */
-  def authority(value: String): this.type =
-    authority(Some(value))
+  def setAuthority(value: String): this.type =
+    setAuthority(Some(value))
 
   /** Sets authority. */
-  def authority(value: Option[String]): this.type =
+  def setAuthority(value: Option[String]): this.type =
     authorityOption = value.map(_.trim)
     this
 
   /** Sets authority. */
-  def authority(host: String, port: Int): this.type =
-    authority(host, Some(port))
+  def setAuthority(host: String, port: Int): this.type =
+    setAuthority(host, Some(port))
 
   /** Sets authority. */
-  def authority(host: String, port: Option[Int]): this.type =
+  def setAuthority(host: String, port: Option[Int]): this.type =
     host.trim match
-      case host => authority(port.map(n => s"$host:$n").getOrElse(host))
+      case host => setAuthority(port.map(n => s"$host:$n").getOrElse(host))
 
   /** Sets path. */
-  def path(value: String): this.type =
+  def setPath(value: String): this.type =
     pathValue = value.trim
     this
 
   /** Sets query. */
-  def query(value: QueryString): this.type =
+  def setQuery(value: QueryString): this.type =
     queryValue = notNull(value)
     this
 
-  /** Sets fragment. */
-  def fragment(value: String): this.type =
-    fragment(Some(value))
+  /** Sets query. */
+  def setQuery(params: Map[String, Seq[String]]): this.type =
+    setQuery(QueryString(params))
+
+  /** Sets query. */
+  def setQuery(params: Seq[(String, String)]): this.type =
+    setQuery(QueryString(params))
+
+  /** Sets query. */
+  def setQuery(param: (String, String), more: (String, String)*): this.type =
+    setQuery(param +: more)
 
   /** Sets fragment. */
-  def fragment(value: Option[String]): this.type =
+  def setFragment(value: String): this.type =
+    setFragment(Some(value))
+
+  /** Sets fragment. */
+  def setFragment(value: Option[String]): this.type =
     fragmentOption = value.map(_.trim)
     this
 
-  /** Clears previously set values. */
-  def clear(): this.type =
+  /** Resets builder. */
+  def reset(): this.type =
     schemeOption    = None
     authorityOption = None
     pathValue       = ""
@@ -86,8 +98,8 @@ class UriBuilder(uri: Uri): //
     fragmentOption  = None
     this
 
-  /** Creates URI from currently set values. */
-  def toUri: Uri =
+  /** Creates URI using current settings. */
+  def toUri(): Uri =
     val uri = StringBuilder()
 
     schemeOption.foreach { scheme => uri.append(scheme).append(":") }

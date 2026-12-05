@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.KeepAliveParameters
+import scamper.http.types.{ KeepAliveParameters, KeepAliveParametersParam }
 
 /** Adds standardized access to Keep-Alive header. */
 given toKeepAlive[T <: HttpMessage]: Conversion[T, KeepAlive[T]] = KeepAlive(_)
@@ -41,8 +41,8 @@ class KeepAlive[T <: HttpMessage](message: T) extends AnyVal:
     message.getHeaderValue("Keep-Alive").map(KeepAliveParameters.parse)
 
   /** Creates new message with Keep-Alive header set to supplied value. */
-  def setKeepAlive(value: KeepAliveParameters): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Keep-Alive", value.toString))
+  def setKeepAlive(value: KeepAliveParametersParam): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Keep-Alive", renderKeepAliveParameters(value).toString))
 
   /** Creates new message with Keep-Alive header removed. */
   def keepAliveRemoved: T =

@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.PragmaDirective
+import scamper.http.types.{ PragmaDirective, PragmaDirectiveParam }
 
 /** Adds standardized access to Pragma header. */
 given toPragma: Conversion[HttpRequest, Pragma] = Pragma(_)
@@ -41,11 +41,11 @@ class Pragma(request: HttpRequest) extends AnyVal:
     request.getHeaderValue("Pragma").map(PragmaDirective.parseAll)
 
   /** Creates new request with Pragma header set to supplied values. */
-  def setPragma(values: Seq[PragmaDirective]): HttpRequest =
-    request.putHeaders(Header("Pragma", values.mkString(", ")))
+  def setPragma(values: Seq[PragmaDirectiveParam]): HttpRequest =
+    request.putHeaders(Header("Pragma", values.map(renderPragmaDirective).mkString(", ")))
 
   /** Creates new request with Pragma header set to supplied values. */
-  def setPragma(one: PragmaDirective, more: PragmaDirective*): HttpRequest =
+  def setPragma(one: PragmaDirectiveParam, more: PragmaDirectiveParam*): HttpRequest =
     setPragma(one +: more)
 
   /** Creates new request with Pragma header removed. */

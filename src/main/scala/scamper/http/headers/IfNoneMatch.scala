@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.EntityTag
+import scamper.http.types.{ EntityTag, EntityTagParam }
 
 /** Adds standardized access to If-None-Match header. */
 given toIfNoneMatch: Conversion[HttpRequest, IfNoneMatch] = IfNoneMatch(_)
@@ -43,11 +43,11 @@ class IfNoneMatch(request: HttpRequest) extends AnyVal:
       .map(_.map(EntityTag.parse))
 
   /** Creates new request with If-None-Match header set to supplied values. */
-  def setIfNoneMatch(values: Seq[EntityTag]): HttpRequest =
-    request.putHeaders(Header("If-None-Match", values.mkString(", ")))
+  def setIfNoneMatch(values: Seq[EntityTagParam]): HttpRequest =
+    request.putHeaders(Header("If-None-Match", values.map(renderEntityTag).mkString(", ")))
 
   /** Creates new request with If-None-Match header set to supplied values. */
-  def setIfNoneMatch(one: EntityTag, more: EntityTag*): HttpRequest =
+  def setIfNoneMatch(one: EntityTagParam, more: EntityTagParam*): HttpRequest =
     setIfNoneMatch(one +: more)
 
   /** Creates new request with If-None-Match header removed. */

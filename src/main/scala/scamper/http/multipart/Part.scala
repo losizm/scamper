@@ -20,10 +20,10 @@ package multipart
 import java.io.{ ByteArrayInputStream, File, FileInputStream, InputStream }
 import java.util.Arrays
 
-import scamper.http.types.{ DispositionType, MediaType }
+import scamper.http.types.{ DispositionType, DispositionTypeParam, MediaType, MediaTypeParam }
 
 /** Defines type alias for part content. */
-type PartContent = String | Array[Byte] | File
+type PartContentParam = String | Array[Byte] | File
 
 /**
  * Represents part in multipart form data.
@@ -81,8 +81,8 @@ object Part:
    */
   def apply(
     name: String,
-    content: PartContent,
-    contentType: Option[MediaType] = None,
+    content: PartContentParam,
+    contentType: Option[MediaTypeParam] = None,
     fileName: Option[String] = None,
     params: Map[String, String] = Map.empty,
   ): Part =
@@ -96,21 +96,21 @@ object Part:
       case content: String =>
         StringPart(
           getContentDisposition(name, fileName, params),
-          contentType.getOrElse(MediaType.plain),
+          contentType.map(renderMediaType).getOrElse(MediaType.plain),
           content
         )
 
       case content: Array[Byte] =>
         ByteArrayPart(
           getContentDisposition(name, fileName, params),
-          contentType.getOrElse(MediaType.octetStream),
+          contentType.map(renderMediaType).getOrElse(MediaType.octetStream),
           content
         )
 
       case content: File =>
         FilePart(
           getContentDisposition(name, fileName, params),
-          contentType.getOrElse(getContentType(fileName.getOrElse(content.getName))),
+          contentType.map(renderMediaType).getOrElse(getContentType(fileName.getOrElse(content.getName))),
           content
         )
 
@@ -123,26 +123,28 @@ object Part:
    *
    * @return part
    */
-  def apply(contentDisposition: DispositionType, contentType: MediaType, content: PartContent): Part =
+  def apply(contentDisposition: DispositionTypeParam, contentType: MediaTypeParam, content: PartContentParam): Part =
     notNull(contentDisposition, "contentDisposition")
     notNull(contentType, "contentType")
     notNull(content, "content")
 
-    if !contentDisposition.isFormData then
+    val disposition = renderDispositionType(contentDisposition)
+
+    if !disposition.isFormData then
       throw HttpException("Content disposition is not form-data")
 
-    if !contentDisposition.params.contains("name") then
+    if !disposition.params.contains("name") then
       throw HttpException("Missing name parameter in content disposition")
 
     content match
       case content: String =>
-        StringPart(contentDisposition, contentType, content)
+        StringPart(disposition, renderMediaType(contentType), content)
 
       case content: Array[Byte] =>
-        ByteArrayPart(contentDisposition, contentType, Arrays.copyOf(content, content.size))
+        ByteArrayPart(disposition, renderMediaType(contentType), Arrays.copyOf(content, content.size))
 
       case content: File =>
-        FilePart(contentDisposition, contentType, content)
+        FilePart(disposition, renderMediaType(contentType), content)
 
   private def getContentDisposition(name: String, fileName: Option[String], params: Map[String, String]): DispositionType =
     fileName match

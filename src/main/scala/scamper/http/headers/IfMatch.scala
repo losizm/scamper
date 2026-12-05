@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.EntityTag
+import scamper.http.types.{ EntityTag, EntityTagParam }
 
 /** Adds standardized access to If-Match header. */
 given toIfMatch: Conversion[HttpRequest, IfMatch] = IfMatch(_)
@@ -43,11 +43,11 @@ class IfMatch(request: HttpRequest) extends AnyVal:
       .map(_.map(EntityTag.parse))
 
   /** Creates new request with If-Match header set to supplied values. */
-  def setIfMatch(values: Seq[EntityTag]): HttpRequest =
-    request.putHeaders(Header("If-Match", values.mkString(", ")))
+  def setIfMatch(values: Seq[EntityTagParam]): HttpRequest =
+    request.putHeaders(Header("If-Match", values.map(renderEntityTag).mkString(", ")))
 
   /** Creates new request with If-Match header set to supplied values. */
-  def setIfMatch(one: EntityTag, more: EntityTag*): HttpRequest =
+  def setIfMatch(one: EntityTagParam, more: EntityTagParam*): HttpRequest =
     setIfMatch(one +: more)
 
   /** Creates new request with If-Match header removed. */

@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.ContentCoding
+import scamper.http.types.{ ContentCoding, ContentCodingParam }
 
 /** Adds standardized access to Content-Encoding header. */
 given toContentEncoding[T <: HttpMessage]: Conversion[T, ContentEncoding[T]] = ContentEncoding(_)
@@ -43,11 +43,11 @@ class ContentEncoding[T <: HttpMessage](message: T) extends AnyVal:
       .map(_.map(ContentCoding.apply))
 
   /** Creates new message with Content-Encoding header set to supplied values. */
-  def setContentEncoding(values: Seq[ContentCoding]): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Encoding", values.mkString(", ")))
+  def setContentEncoding(values: Seq[ContentCodingParam]): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Encoding", values.map(renderContentCoding).mkString(", ")))
 
   /** Creates new message with Content-Encoding header set to supplied values. */
-  def setContentEncoding(one: ContentCoding, more: ContentCoding*): T =
+  def setContentEncoding(one: ContentCodingParam, more: ContentCodingParam*): T =
     setContentEncoding(one +: more)
 
   /** Creates new message with Content-Encoding header removed. */

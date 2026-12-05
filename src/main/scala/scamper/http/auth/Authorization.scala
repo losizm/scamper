@@ -39,8 +39,8 @@ class Authorization(request: HttpRequest) extends AnyVal:
     request.getHeaderValue("Authorization").map(Credentials.parse)
 
   /** Creates new request with Authorization header set to supplied value. */
-  def setAuthorization(value: Credentials): HttpRequest =
-    request.putHeaders(Header("Authorization", value.toString))
+  def setAuthorization(value: CredentialsParam): HttpRequest =
+    request.putHeaders(Header("Authorization", renderCredentials(value).toString))
 
   /** Creates new request with Authorization header removed. */
   def authorizationRemoved: HttpRequest =

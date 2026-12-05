@@ -22,7 +22,7 @@ import java.io.File
 import javax.net.ssl.TrustManager
 
 import scamper.http.cookies.CookieStore
-import scamper.http.types.{ ContentCodingRange, MediaRange }
+import scamper.http.types.{ ContentCodingRange, ContentCodingRangeParam, MediaRange, MediaRangeParam }
 
 /**
  * Defines HTTP client settings.
@@ -64,9 +64,9 @@ class ClientSettings:
    */
   def resolveTo(authority: String, secure: Boolean): this.type =
     val baseUri = UriBuilder()
-      .scheme(if secure then "https" else "http")
-      .authority(authority)
-      .toUri
+      .setScheme(if secure then "https" else "http")
+      .setAuthority(authority)
+      .toUri()
 
     settings = settings.copy(resolveTo = Some(baseUri))
     this
@@ -78,9 +78,9 @@ class ClientSettings:
    */
   def resolveTo(host: String, port: Int, secure: Boolean): this.type =
     val baseUri = UriBuilder()
-      .scheme(if secure then "https" else "http")
-      .authority(host, port)
-      .toUri
+      .setScheme(if secure then "https" else "http")
+      .setAuthority(host, port)
+      .toUri()
 
     settings = settings.copy(resolveTo = Some(baseUri))
     this
@@ -92,9 +92,9 @@ class ClientSettings:
    */
   def resolveTo(host: String, port: Option[Int], secure: Boolean): this.type =
     val baseUri = UriBuilder()
-      .scheme(if secure then "https" else "http")
-      .authority(host, port)
-      .toUri
+      .setScheme(if secure then "https" else "http")
+      .setAuthority(host, port)
+      .toUri()
 
     settings = settings.copy(resolveTo = Some(baseUri))
     this
@@ -104,8 +104,8 @@ class ClientSettings:
    *
    * The Accept header for each outgoing request is set accordingly.
    */
-  def accept(ranges: Seq[MediaRange]): this.type =
-    settings = settings.copy(accept = noNulls(ranges, "ranges"))
+  def accept(ranges: Seq[MediaRangeParam]): this.type =
+    settings = settings.copy(accept = noNulls(ranges, "ranges").map(renderMediaRange))
     this
 
   /**
@@ -113,7 +113,7 @@ class ClientSettings:
    *
    * The Accept header for each outgoing request is set accordingly.
    */
-  def accept(one: MediaRange, more: MediaRange*): this.type =
+  def accept(one: MediaRangeParam, more: MediaRangeParam*): this.type =
     accept(one +: more)
 
   /**
@@ -121,8 +121,8 @@ class ClientSettings:
    *
    * The Accept-Encoding header for each outgoing request is set accordingly.
    */
-  def acceptEncoding(ranges: Seq[ContentCodingRange]): this.type =
-    settings = settings.copy(acceptEncoding = noNulls(ranges, "ranges"))
+  def acceptEncoding(ranges: Seq[ContentCodingRangeParam]): this.type =
+    settings = settings.copy(acceptEncoding = noNulls(ranges, "ranges").map(renderContentCodingRange))
     this
 
   /**
@@ -130,7 +130,7 @@ class ClientSettings:
    *
    * The Accept-Encoding header for each outgoing request is set accordingly.
    */
-  def acceptEncoding(one: ContentCodingRange, more: ContentCodingRange*): this.type =
+  def acceptEncoding(one: ContentCodingRangeParam, more: ContentCodingRangeParam*): this.type =
     acceptEncoding(one +: more)
 
   /**

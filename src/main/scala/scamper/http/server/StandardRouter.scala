@@ -43,10 +43,10 @@ private class StandardRouter(rawMountPath: String) extends Router:
     toLifecycleHook(handler).foreach(triggers.+=)
     this
 
-  def incoming(path: String, methods: RequestMethod*)(handler: RequestHandler): this.type =
+  def incoming(path: String, methods: RequestMethodParam*)(handler: RequestHandler): this.type =
     incomings += TargetRequestHandler(
       getAbsolutePath(notNull(path, "path")),
-      notNull(methods, "methods"),
+      notNull(methods, "methods").map(renderRequestMethod),
       notNull(handler, "handler")
     )
     toLifecycleHook(handler).foreach(triggers.+=)

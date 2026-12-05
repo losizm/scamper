@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.MediaRange
+import scamper.http.types.{ MediaRange, MediaRangeParam }
 
 /** Adds standardized access to Accept header. */
 given toAccept: Conversion[HttpRequest, Accept] = Accept(_)
@@ -43,11 +43,11 @@ class Accept(request: HttpRequest) extends AnyVal:
       .map(_.map(MediaRange.apply))
 
   /** Creates new request with Accept header set to supplied values. */
-  def setAccept(values: Seq[MediaRange]): HttpRequest =
-    request.putHeaders(Header("Accept", values.mkString(", ")))
+  def setAccept(values: Seq[MediaRangeParam]): HttpRequest =
+    request.putHeaders(Header("Accept", values.map(renderMediaRange).mkString(", ")))
 
   /** Creates new request with Accept header set to supplied values. */
-  def setAccept(one: MediaRange, more: MediaRange*): HttpRequest =
+  def setAccept(one: MediaRangeParam, more: MediaRangeParam*): HttpRequest =
     setAccept(one +: more)
 
   /** Creates new request with Accept header removed. */

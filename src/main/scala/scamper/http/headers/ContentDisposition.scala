@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.DispositionType
+import scamper.http.types.{ DispositionType, DispositionTypeParam }
 
 /** Adds standardized access to Content-Disposition header. */
 given toContentDisposition: Conversion[HttpResponse, ContentDisposition] = ContentDisposition(_)
@@ -41,8 +41,8 @@ class ContentDisposition(response: HttpResponse) extends AnyVal:
     response.getHeaderValue("Content-Disposition").map(DispositionType.parse)
 
   /** Creates new response with Content-Disposition header set to supplied value. */
-  def setContentDisposition(value: DispositionType): HttpResponse =
-    response.putHeaders(Header("Content-Disposition", value.toString))
+  def setContentDisposition(value: DispositionTypeParam): HttpResponse =
+    response.putHeaders(Header("Content-Disposition", renderDispositionType(value).toString))
 
   /** Creates new response with Content-Disposition header removed. */
   def contentDispositionRemoved: HttpResponse =

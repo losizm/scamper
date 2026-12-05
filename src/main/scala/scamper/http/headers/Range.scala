@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.ByteRange
+import scamper.http.types.{ ByteRange, ByteRangeParam }
 
 /** Adds standardized access to Range header. */
 given toRange: Conversion[HttpRequest, Range] = Range(_)
@@ -41,8 +41,8 @@ class Range(request: HttpRequest) extends AnyVal:
     request.getHeaderValue("Range").map(ByteRange.parse)
 
   /** Creates new request with Range header set to supplied value. */
-  def setRange(value: ByteRange): HttpRequest =
-    request.putHeaders(Header("Range", value.toString))
+  def setRange(value: ByteRangeParam): HttpRequest =
+    request.putHeaders(Header("Range", renderByteRange(value).toString))
 
   /** Creates new request with Range header removed. */
   def rangeRemoved: HttpRequest =

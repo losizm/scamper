@@ -122,14 +122,14 @@ class HttpClientKeepAliveSpec extends org.scalatest.flatspec.AnyFlatSpec:
     assert(ConnectionManager.size == 1)
   }
 
-  private def send(url: String, status: ResponseStatus)(using client: HttpClient): Array[Byte] =
+  private def send(url: String, status: ResponseStatusParam)(using client: HttpClient): Array[Byte] =
     assert(client.keepAlive)
     client.get(url) { res =>
       assert(res.status == status)
       res.as[Array[Byte]]
     }
 
-  private def send(url: String, body: Entity, status: ResponseStatus)(using client: HttpClient): String =
+  private def send(url: String, body: EntityParam, status: ResponseStatusParam)(using client: HttpClient): String =
     assert(client.keepAlive)
     client.post(url, body = body) { res =>
       assert(res.status == status)

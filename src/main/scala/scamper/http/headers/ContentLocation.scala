@@ -39,8 +39,8 @@ class ContentLocation[T <: HttpMessage](message: T) extends AnyVal:
     message.getHeaderValue("Content-Location").map(Uri(_))
 
   /** Creates new message with Content-Location header set to supplied value. */
-  def setContentLocation(value: Uri): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Location", value.toString))
+  def setContentLocation(value: UriParam): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Location", renderUri(value).toString))
 
   /** Creates new message with Content-Location header removed. */
   def contentLocationRemoved: T =

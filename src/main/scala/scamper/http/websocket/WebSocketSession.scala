@@ -269,8 +269,8 @@ object WebSocketSession:
    * @param version WebSocket protocol version
    * @param deflate indicates whether `permessage-deflate` is enabled
    */
-  def forClient(conn: WebSocketConnection, id: String, target: Uri, version: String, deflate: Boolean): WebSocketSession =
-    WebSocketSessionImpl(id, target, version)(conn, false, if deflate then DeflateMode.Message else DeflateMode.None)
+  def forClient(conn: WebSocketConnection, id: String, target: UriParam, version: String, deflate: Boolean): WebSocketSession =
+    WebSocketSessionImpl(id, renderUri(target), version)(conn, false, if deflate then DeflateMode.Message else DeflateMode.None)
 
   /**
    * Wraps WebSocket session around an already established client connection.
@@ -281,7 +281,7 @@ object WebSocketSession:
    * @param version WebSocket protocol version
    * @param deflate indicates whether `permessage-deflate` is enabled
    */
-  def forClient(socket: Socket, id: String, target: Uri, version: String, deflate: Boolean): WebSocketSession =
+  def forClient(socket: Socket, id: String, target: UriParam, version: String, deflate: Boolean): WebSocketSession =
     forClient(WebSocketConnection(socket), id, target, version, deflate)
 
   /**
@@ -293,8 +293,8 @@ object WebSocketSession:
    * @param version WebSocket protocol version
    * @param deflate indicates whether `permessage-deflate` is enabled
    */
-  def forServer(conn: WebSocketConnection, id: String, target: Uri, version: String, deflate: Boolean): WebSocketSession =
-    WebSocketSessionImpl(id, target, version)(conn, true, if deflate then DeflateMode.Message else DeflateMode.None)
+  def forServer(conn: WebSocketConnection, id: String, target: UriParam, version: String, deflate: Boolean): WebSocketSession =
+    WebSocketSessionImpl(id, renderUri(target), version)(conn, true, if deflate then DeflateMode.Message else DeflateMode.None)
 
   /**
    * Wraps WebSocket session around an already established server connection.
@@ -305,7 +305,7 @@ object WebSocketSession:
    * @param version WebSocket protocol version
    * @param deflate indicates whether `permessage-deflate` is enabled
    */
-  def forServer(socket: Socket, id: String, target: Uri, version: String, deflate: Boolean): WebSocketSession =
+  def forServer(socket: Socket, id: String, target: UriParam, version: String, deflate: Boolean): WebSocketSession =
     forServer(WebSocketConnection(socket), id, target, version, deflate)
 
   private[scamper] def forServer(socket: Socket, id: String, target: Uri, version: String, deflate: DeflateMode): WebSocketSession =

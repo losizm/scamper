@@ -225,9 +225,9 @@ private case class UriImpl(toURI: URI) extends Uri:
 
   private def buildUri(schemeOption: Option[String], authorityOption: Option[String], path: String, query: QueryString, fragmentOption: Option[String]): Uri =
     UriBuilder()
-      .scheme(schemeOption)
-      .authority(authorityOption)
-      .path(path)
-      .query(query)
-      .fragment(fragmentOption)
-      .toUri
+      .setScheme(schemeOption)
+      .setAuthority(authorityOption)
+      .setPath(path)
+      .setQuery(query)
+      .setFragment(fragmentOption)
+      .toUri()

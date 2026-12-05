@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.CharsetRange
+import scamper.http.types.{ CharsetRange, CharsetRangeParam }
 
 /** Adds standardized access to Accept-Charset header. */
 given toAcceptCharset: Conversion[HttpRequest, AcceptCharset] = AcceptCharset(_)
@@ -43,11 +43,11 @@ class AcceptCharset(request: HttpRequest) extends AnyVal:
       .map(_.map(CharsetRange.parse))
 
   /** Creates new request with Accept-Charset header set to supplied values. */
-  def setAcceptCharset(values: Seq[CharsetRange]): HttpRequest =
-    request.putHeaders(Header("Accept-Charset", values.mkString(", ")))
+  def setAcceptCharset(values: Seq[CharsetRangeParam]): HttpRequest =
+    request.putHeaders(Header("Accept-Charset", values.map(renderCharsetRange).mkString(", ")))
 
   /** Creates new request with Accept-Charset header set to supplied values. */
-  def setAcceptCharset(one: CharsetRange, more: CharsetRange*): HttpRequest =
+  def setAcceptCharset(one: CharsetRangeParam, more: CharsetRangeParam*): HttpRequest =
     setAcceptCharset(one +: more)
 
   /** Creates new request with Accept-Charset header removed. */

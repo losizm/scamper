@@ -135,7 +135,7 @@ trait Router:
    * @note If request handler implements [[LifecycleHook]], it is also added as
    * a lifecycle hook.
    */
-  def incoming(path: String, methods: RequestMethod*)(handler: RequestHandler): this.type
+  def incoming(path: String, methods: RequestMethodParam*)(handler: RequestHandler): this.type
 
   /**
    * Adds supplied handler for GET requests to given router path.

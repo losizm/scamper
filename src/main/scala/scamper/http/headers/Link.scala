@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.LinkType
+import scamper.http.types.{ LinkType, LinkTypeParam }
 
 /** Adds standardized access to Link header. */
 given toLink: Conversion[HttpResponse, Link] = Link(_)
@@ -41,11 +41,11 @@ class Link(response: HttpResponse) extends AnyVal:
     response.getHeaderValue("Link").map(LinkType.parseAll)
 
   /** Creates new response with Link header set to supplied values. */
-  def setLink(values: Seq[LinkType]): HttpResponse =
-    response.putHeaders(Header("Link", values.mkString(", ")))
+  def setLink(values: Seq[LinkTypeParam]): HttpResponse =
+    response.putHeaders(Header("Link", values.map(renderLinkType).mkString(", ")))
 
   /** Creates new response with Link header set to supplied values. */
-  def setLink(one: LinkType, more: LinkType*): HttpResponse =
+  def setLink(one: LinkTypeParam, more: LinkTypeParam*): HttpResponse =
     setLink(one +: more)
 
   /** Creates new response with Link header removed. */

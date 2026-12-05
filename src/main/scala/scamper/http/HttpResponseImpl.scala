@@ -25,11 +25,11 @@ private case class HttpResponseImpl(startLine: StatusLine, headers: Seq[Header],
   def setStartLine(newStartLine: StatusLine) =
     copy(startLine = newStartLine)
 
-  def setHeaders(newHeaders: Seq[Header]): HttpResponse =
-    copy(headers = newHeaders)
+  def setHeaders(newHeaders: Seq[HeaderParam]): HttpResponse =
+    copy(headers = newHeaders.map(renderHeader))
 
-  def setBody(newBody: Entity): HttpResponse =
-    copy(body = newBody)
+  def setBody(newBody: EntityParam): HttpResponse =
+    copy(body = renderEntity(newBody))
 
   def setAttributes(newAttributes: Map[String, Any]): HttpResponse =
     copy(attributes = newAttributes)

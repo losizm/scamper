@@ -39,8 +39,8 @@ class Referer(request: HttpRequest) extends AnyVal:
     request.getHeaderValue("Referer").map(Uri(_))
 
   /** Creates new request with Referer header set to supplied value. */
-  def setReferer(value: Uri): HttpRequest =
-    request.putHeaders(Header("Referer", value.toString))
+  def setReferer(value: UriParam): HttpRequest =
+    request.putHeaders(Header("Referer", renderUri(value).toString))
 
   /** Creates new request with Referer header removed. */
   def refererRemoved: HttpRequest =

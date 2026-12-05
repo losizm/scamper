@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 Carlos Conyers
+ * Copyright 2026 Carlos Conyers
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,8 +17,8 @@ package scamper
 package http
 package auth
 
-/** Converts string to [[Challenge]]. */
-given stringToChallenge: Conversion[String, Challenge] = Challenge.parse(_)
+/** Defines type alias for Credentials parameter. */
+type CredentialsParam = String | Credentials
 
-/** Converts string to [[Credentials]]. */
-given stringToCredentials: Conversion[String, Credentials] = Credentials.parse(_)
+/** Defines type alias for Challenge parameter. */
+type ChallengeParam = String | Challenge

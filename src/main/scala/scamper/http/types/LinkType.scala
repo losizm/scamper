@@ -49,11 +49,11 @@ object LinkType:
     ListParser(links).map(parse)
 
   /** Creates link with supplied values. */
-  def apply(ref: Uri, params: (String, Option[String])*): LinkType =
-    LinkTypeImpl(ref, params.toMap)
+  def apply(ref: UriParam, params: (String, Option[String])*): LinkType =
+    LinkTypeImpl(renderUri(ref), params.toMap)
 
   /** Creates link with supplied values. */
-  def apply(ref: Uri, params: Map[String, Option[String]]): LinkType =
-    LinkTypeImpl(ref, params)
+  def apply(ref: UriParam, params: Map[String, Option[String]]): LinkType =
+    LinkTypeImpl(renderUri(ref), params)
 
 private case class LinkTypeImpl(ref: Uri, params: Map[String, Option[String]]) extends LinkType

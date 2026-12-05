@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.ProductType
+import scamper.http.types.{ ProductType, ProductTypeParam }
 
 /** Adds standardized access to Server header. */
 given toServer: Conversion[HttpResponse, Server] = Server(_)
@@ -41,11 +41,11 @@ class Server(response: HttpResponse) extends AnyVal:
     response.getHeaderValue("Server").map(ProductType.parseAll)
 
   /** Creates new response with Server header set to supplied values. */
-  def setServer(values: Seq[ProductType]): HttpResponse =
-    response.putHeaders(Header("Server", values.mkString(" ")))
+  def setServer(values: Seq[ProductTypeParam]): HttpResponse =
+    response.putHeaders(Header("Server", values.map(renderProductType).mkString(" ")))
 
   /** Creates new response with Server header set to supplied values. */
-  def setServer(one: ProductType, more: ProductType*): HttpResponse =
+  def setServer(one: ProductTypeParam, more: ProductTypeParam*): HttpResponse =
     setServer(one +: more)
 
   /** Creates new response with Server header removed. */

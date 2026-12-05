@@ -69,7 +69,7 @@ sealed trait HttpMessage:
     headers.getHeader(name)
 
   /** Gets first header with given name, or returns default if header not present. */
-  def getHeaderOrElse(name: String, default: => Header): Header =
+  def getHeaderOrElse(name: String, default: => HeaderParam): Header =
     headers.getHeaderOrElse(name, default)
 
   /** Gets first header value with given name. */
@@ -241,7 +241,7 @@ trait HttpRequest extends HttpMessage with MessageBuilder[HttpRequest]:
    *
    * @return new request
    */
-  def setMethod(method: RequestMethod): HttpRequest =
+  def setMethod(method: RequestMethodParam): HttpRequest =
     setStartLine(RequestLine(method, target, version))
 
   /**
@@ -249,7 +249,7 @@ trait HttpRequest extends HttpMessage with MessageBuilder[HttpRequest]:
    *
    * @return new request
    */
-  def setTarget(target: Uri): HttpRequest =
+  def setTarget(target: UriParam): HttpRequest =
     setStartLine(RequestLine(method, target, version))
 
   /**
@@ -299,30 +299,30 @@ trait HttpRequest extends HttpMessage with MessageBuilder[HttpRequest]:
    *
    * @return new request
    */
-  def setVersion(version: HttpVersion): HttpRequest =
+  def setVersion(version: HttpVersionParam): HttpRequest =
     setStartLine(RequestLine(method, target, version))
 
 /** Provides factory for `HttpRequest`. */
 object HttpRequest:
   /** Creates request with supplied values. */
-  def apply(requestLine: RequestLine, headers: Seq[Header], body: Entity): HttpRequest =
-    HttpRequestImpl(requestLine, headers, body)
+  def apply(requestLine: RequestLine, headers: Seq[HeaderParam], body: EntityParam): HttpRequest =
+    HttpRequestImpl(requestLine, headers.map(renderHeader), renderEntity(body))
 
   /** Creates request with supplied values. */
   def apply(
-    method: RequestMethod,
-    target: Uri,
-    headers: Seq[Header] = Nil,
+    method: RequestMethodParam,
+    target: UriParam,
+    headers: Seq[HeaderParam] = Nil,
     cookies: Seq[PlainCookie] = Nil,
-    body: Entity = Entity.empty,
+    body: EntityParam = Entity.empty,
     attributes: Map[String, Any] = Map.empty
   ): HttpRequest =
     import scala.language.implicitConversions
 
     HttpRequestImpl(
       RequestLine(method, target, HttpVersion(1, 1)),
-      headers,
-      body,
+      headers.map(renderHeader),
+      renderEntity(body),
       attributes
     ).putCookies(cookies)
 
@@ -397,7 +397,7 @@ trait HttpResponse extends HttpMessage with MessageBuilder[HttpResponse]:
    *
    * @return new response
    */
-  def setStatus(status: ResponseStatus): HttpResponse =
+  def setStatus(status: ResponseStatusParam): HttpResponse =
     setStartLine(StatusLine(version, status))
 
   /**
@@ -405,28 +405,28 @@ trait HttpResponse extends HttpMessage with MessageBuilder[HttpResponse]:
    *
    * @return new response
    */
-  def setVersion(version: HttpVersion): HttpResponse =
+  def setVersion(version: HttpVersionParam): HttpResponse =
     setStartLine(StatusLine(version, status))
 
 /** Provides factory for `HttpResponse`. */
 object HttpResponse:
   /** Creates response with supplied values. */
-  def apply(statusLine: StatusLine, headers: Seq[Header], body: Entity): HttpResponse =
-    HttpResponseImpl(statusLine, headers, body)
+  def apply(statusLine: StatusLine, headers: Seq[HeaderParam], body: EntityParam): HttpResponse =
+    HttpResponseImpl(statusLine, headers.map(renderHeader), renderEntity(body))
 
   /** Creates request with supplied values. */
   def apply(
-    status: ResponseStatus,
-    headers: Seq[Header] = Nil,
+    status: ResponseStatusParam,
+    headers: Seq[HeaderParam] = Nil,
     cookies: Seq[SetCookie] = Nil,
-    body: Entity = Entity.empty,
+    body: EntityParam = Entity.empty,
     attributes: Map[String, Any] = Map.empty
   ): HttpResponse =
     import scala.language.implicitConversions
 
     HttpResponseImpl(
       StatusLine(HttpVersion(1, 1), status),
-      headers,
-      body,
+      headers.map(renderHeader),
+      renderEntity(body),
       attributes
     ).putCookies(cookies)

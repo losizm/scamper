@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.ByteContentRange
+import scamper.http.types.{ ByteContentRange, ByteContentRangeParam }
 
 /** Adds standardized access to Content-Range header. */
 given toContentRange[T <: HttpMessage]: Conversion[T, ContentRange[T]] = ContentRange(_)
@@ -41,8 +41,8 @@ class ContentRange[T <: HttpMessage](message: T) extends AnyVal:
     message.getHeaderValue("Content-Range").map(ByteContentRange.parse)
 
   /** Creates new message with Content-Range header set to supplied value. */
-  def setContentRange(value: ByteContentRange): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Range", value.toString))
+  def setContentRange(value: ByteContentRangeParam): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Range", renderByteContentRange(value).toString))
 
   /** Creates new message with Content-Range header removed. */
   def contentRangeRemoved: T =

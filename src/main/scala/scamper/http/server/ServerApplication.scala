@@ -20,7 +20,7 @@ package server
 import java.io.File
 import java.net.InetAddress
 
-import scamper.http.types.KeepAliveParameters
+import scamper.http.types.{ KeepAliveParameters, KeepAliveParametersParam }
 
 /**
  * Defines server application for creating `HttpServer`.
@@ -238,8 +238,8 @@ class ServerApplication extends Router:
    *
    * @return this application
    */
-  def keepAlive(params: KeepAliveParameters): this.type =
-    app = app.copy(keepAlive = Option(params))
+  def keepAlive(params: KeepAliveParametersParam): this.type =
+    app = app.copy(keepAlive = Option(renderKeepAliveParameters(params)))
     this
 
   /**
@@ -308,9 +308,9 @@ class ServerApplication extends Router:
     this
 
   /** @inheritdoc */
-  def incoming(path: String, methods: RequestMethod*)(handler: RequestHandler): this.type =
+  def incoming(path: String, methods: RequestMethodParam*)(handler: RequestHandler): this.type =
     app = app.copy(
-      requestHandlers = app.requestHandlers :+ TargetRequestHandler(path, methods, handler),
+      requestHandlers = app.requestHandlers :+ TargetRequestHandler(path, methods.map(renderRequestMethod), handler),
       lifecycleHooks  = addLifecycleHook(handler)
     )
     this

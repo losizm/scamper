@@ -71,8 +71,8 @@ class HttpClientGeneralSpec extends org.scalatest.flatspec.AnyFlatSpec with Test
       .toHttpClient()
 
     info("check client settings")
-    assert(client.accept == Seq[MediaRange]("text/html; q=0.9", "text/plain; q=0.1"))
-    assert(client.acceptEncoding == Seq[ContentCodingRange]("deflate", "gzip"))
+    assert(client.accept == Seq(MediaRange("text/html; q=0.9"), MediaRange("text/plain; q=0.1")))
+    assert(client.acceptEncoding == Seq(ContentCodingRange.parse("deflate"), ContentCodingRange.parse("gzip")))
     assert(client.continueTimeout == 1000)
     assert(client.readTimeout == 5000)
     assert(client.bufferSize == 1024)
@@ -176,11 +176,11 @@ class HttpClientGeneralSpec extends org.scalatest.flatspec.AnyFlatSpec with Test
 
   private def checkAcceptHeader(req: HttpRequest): Unit =
     info("check Accept header")
-    acceptHeaderCheck.set(req.accept == Seq[MediaRange]("text/html; q=0.9", "text/plain; q=0.1"))
+    acceptHeaderCheck.set(req.accept == Seq(MediaRange("text/html; q=0.9"), MediaRange("text/plain; q=0.1")))
 
   private def checkAcceptEncodingHeader(req: HttpRequest): Unit =
     info("check Accept-Encoding header")
-    acceptEncodingHeaderCheck.set(req.acceptEncoding == Seq[ContentCodingRange]("deflate", "gzip"))
+    acceptEncodingHeaderCheck.set(req.acceptEncoding == Seq("deflate", "gzip").map(ContentCodingRange.parse))
 
   private def checkConnectionHeader(req: HttpRequest): Unit =
     info("check Connection header")

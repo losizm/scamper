@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.Protocol
+import scamper.http.types.{ Protocol, ProtocolParam }
 
 /** Adds standardized access to Upgrade header. */
 given toUpgrade[T <: HttpMessage]: Conversion[T, Upgrade[T]] = Upgrade(_)
@@ -43,11 +43,11 @@ class Upgrade[T <: HttpMessage](message: T) extends AnyVal:
       .map(_.map(Protocol.parse))
 
   /** Creates new message with Upgrade header set to supplied values. */
-  def setUpgrade(values: Seq[Protocol]): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Upgrade", values.mkString(", ")))
+  def setUpgrade(values: Seq[ProtocolParam]): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Upgrade", values.map(renderProtocol).mkString(", ")))
 
   /** Creates new message with Upgrade header set to supplied values. */
-  def setUpgrade(one: Protocol, more: Protocol*): T =
+  def setUpgrade(one: ProtocolParam, more: ProtocolParam*): T =
     setUpgrade(one +: more)
 
   /** Creates new message with Upgrade header removed. */

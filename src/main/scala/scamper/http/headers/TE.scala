@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.TransferCodingRange
+import scamper.http.types.{ TransferCodingRange, TransferCodingRangeParam }
 
 /** Adds standardized access to TE header. */
 given toTE: Conversion[HttpRequest, TE] = TE(_)
@@ -43,11 +43,11 @@ class TE(request: HttpRequest) extends AnyVal:
       .map(_.map(TransferCodingRange.parse))
 
   /** Creates new request with TE header set to supplied values. */
-  def setTE(values: Seq[TransferCodingRange]): HttpRequest =
-    request.putHeaders(Header("TE", values.mkString(", ")))
+  def setTE(values: Seq[TransferCodingRangeParam]): HttpRequest =
+    request.putHeaders(Header("TE", values.map(renderTransferCodingRange).mkString(", ")))
 
   /** Creates new request with TE header set to supplied values. */
-  def setTE(one: TransferCodingRange, more: TransferCodingRange*): HttpRequest =
+  def setTE(one: TransferCodingRangeParam, more: TransferCodingRangeParam*): HttpRequest =
     setTE(one +: more)
 
   /** Creates new request with TE header removed. */

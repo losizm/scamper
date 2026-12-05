@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.Preference
+import scamper.http.types.{ Preference, PreferenceParam }
 
 /** Adds standardized access to Preference-Applied header. */
 given toPreferenceApplied: Conversion[HttpResponse, PreferenceApplied] = PreferenceApplied(_)
@@ -44,11 +44,11 @@ class PreferenceApplied(response: HttpResponse) extends AnyVal:
         case seq => Some(seq)
 
   /** Creates new response with Preference-Applied header set to supplied values. */
-  def setPreferenceApplied(values: Seq[Preference]): HttpResponse =
-    response.putHeaders(Header("Preference-Applied", values.mkString(", ")))
+  def setPreferenceApplied(values: Seq[PreferenceParam]): HttpResponse =
+    response.putHeaders(Header("Preference-Applied", values.map(renderPreference).mkString(", ")))
 
   /** Creates new response with Preference-Applied header set to supplied values. */
-  def setPreferenceApplied(one: Preference, more: Preference*): HttpResponse =
+  def setPreferenceApplied(one: PreferenceParam, more: PreferenceParam*): HttpResponse =
     setPreferenceApplied(one +: more)
 
   /** Creates new response with Preference-Applied header removed. */

@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.MediaType
+import scamper.http.types.{ MediaType, MediaTypeParam }
 
 /** Adds standardized access to Content-Type header. */
 given toContentType[T <: HttpMessage]: Conversion[T, ContentType[T]] = ContentType(_)
@@ -41,8 +41,8 @@ class ContentType[T <: HttpMessage](message: T) extends AnyVal:
     message.getHeaderValue("Content-Type").map(MediaType.apply)
 
   /** Creates new message with Content-Type header set to supplied value. */
-  def setContentType(value: MediaType): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Type", value.toString))
+  def setContentType(value: MediaTypeParam): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Content-Type", renderMediaType(value).toString))
 
   /** Creates new message with Content-Type header removed. */
   def contentTypeRemoved: T =

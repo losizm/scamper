@@ -43,25 +43,16 @@ sealed trait Header:
 
 /** Provides factory for `Header`. */
 object Header:
-  /** Creates header using supplied name and value. */
-  def apply(name: String, value: String): Header =
-    HeaderImpl(Name(name), Value(value))
-
-  /** Creates header using supplied name and value. */
-  def apply(name: String, value: Int): Header =
-    apply(name, value.toString)
-
-  /** Creates header using supplied name and value. */
-  def apply(name: String, value: Long): Header =
-    apply(name, value.toString)
-
   /**
-   * Creates header using supplied name and value.
+   * Creates header.
    *
-   * @note The field value is formatted per &sect;3.3 of RFC5322.
+   * @param name header name
+   * @param value header value
+   *
+   * @return header
    */
-  def apply(name: String, value: Instant): Header =
-    apply(name, DateValue.format(value))
+  def apply(name: String, value: HeaderValueParam): Header =
+    HeaderImpl(Name(name), Value(renderHeaderValue(value)))
 
   /** Parses formatted header. */
   def apply(header: String): Header =

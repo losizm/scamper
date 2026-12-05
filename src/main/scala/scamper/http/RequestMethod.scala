@@ -25,13 +25,15 @@ sealed trait RequestMethod:
   /** Gets method name. */
   def name: String
 
-  /** Creates `HttpRequest` with this request method and supplied target. */
-  def apply(target: Uri): HttpRequest =
-    HttpRequest(this, target)
-
-  /** Creates `HttpRequest` with this request method and supplied target. */
-  def apply(target: String): HttpRequest =
-    apply(Uri(target))
+  /**
+   * Creates `HttpRequest` with this request method and supplied target.
+   *
+   * @param target target URI
+   *
+   * @return HTTP request
+   */
+  def apply(target: UriParam): HttpRequest =
+    HttpRequest(this, renderUri(target))
 
 /**
  * Provides factory for `RequestMethod`.

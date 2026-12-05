@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.Preference
+import scamper.http.types.{ Preference, PreferenceParam }
 
 /** Adds standardized access to Prefer header. */
 given toPrefer: Conversion[HttpRequest, Prefer] = Prefer(_)
@@ -44,11 +44,11 @@ class Prefer(request: HttpRequest) extends AnyVal:
         case seq => Some(seq)
 
   /** Creates new request with Prefer header set to supplied values. */
-  def setPrefer(values: Seq[Preference]): HttpRequest =
-    request.putHeaders(Header("Prefer", values.mkString(", ")))
+  def setPrefer(values: Seq[PreferenceParam]): HttpRequest =
+    request.putHeaders(Header("Prefer", values.map(renderPreference).mkString(", ")))
 
   /** Creates new request with Prefer header set to supplied values. */
-  def setPrefer(one: Preference, more: Preference*): HttpRequest =
+  def setPrefer(one: PreferenceParam, more: PreferenceParam*): HttpRequest =
     setPrefer(one +: more)
 
   /** Creates new request with Prefer header removed. */

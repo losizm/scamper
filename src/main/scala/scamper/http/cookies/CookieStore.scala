@@ -52,7 +52,7 @@ sealed trait CookieStore:
    * @throws java.lang.IllegalArgumentException if target is not HTTP or
    * WebSocket URI
    */
-  def get(target: Uri): Seq[PlainCookie]
+  def get(target: UriParam): Seq[PlainCookie]
 
   /**
    * Adds cookies that are in response to request of supplied target.
@@ -65,7 +65,7 @@ sealed trait CookieStore:
    *
    * @return this cookie store
    */
-  def put(target: Uri, cookies: Seq[SetCookie]): this.type
+  def put(target: UriParam, cookies: Seq[SetCookie]): this.type
 
   /**
    * Adds cookies that are in response to request of supplied target.
@@ -79,7 +79,7 @@ sealed trait CookieStore:
    *
    * @return this cookie store
    */
-  def put(target: Uri, one: SetCookie, more: SetCookie*): this.type =
+  def put(target: UriParam, one: SetCookie, more: SetCookie*): this.type =
     put(target, one +: more)
 
 /** Provides factory for `CookieStore`. */
@@ -100,13 +100,13 @@ object CookieStore:
     def clear(expiredOnly: Boolean) =  this
 
     /** Returns `Nil`. */
-    def get(target: Uri): Seq[PlainCookie] = Nil
+    def get(target: UriParam): Seq[PlainCookie] = Nil
 
     /** Does nothing; returns `this`. */
-    def put(target: Uri, cookies: Seq[SetCookie]) = this
+    def put(target: UriParam, cookies: Seq[SetCookie]) = this
 
     /** Does nothing; returns `this`. */
-    override def put(target: Uri, one: SetCookie, more: SetCookie*) = this
+    override def put(target: UriParam, one: SetCookie, more: SetCookie*) = this
 
   /**
    * Creates cookie store with initial collection of cookies.
@@ -135,28 +135,32 @@ private class DefaultCookieStore(private var collection: ArrayBuffer[PersistentC
     this
   }
 
-  def get(target: Uri): Seq[PlainCookie] = synchronized {
-    validate(target)
+  def get(target: UriParam): Seq[PlainCookie] = synchronized {
+    renderUri(target) match
+      case target =>
+        validate(target)
 
-    collection
-      .filter(checkExpiry)
-      .filter(checkDomain(_, target))
-      .filter(checkPath(_, target))
-      .filter(checkSecure(_, target))
-      .sorted(ordering)
-      .map(_.touch().toPlainCookie)
-      .toSeq
+        collection
+          .filter(checkExpiry)
+          .filter(checkDomain(_, target))
+          .filter(checkPath(_, target))
+          .filter(checkSecure(_, target))
+          .sorted(ordering)
+          .map(_.touch().toPlainCookie)
+          .toSeq
   }
 
-  def put(target: Uri, cookies: Seq[SetCookie]): this.type = synchronized {
-    validate(target)
+  def put(target: UriParam, cookies: Seq[SetCookie]): this.type = synchronized {
+    renderUri(target) match
+      case target =>
+        validate(target)
 
-    cookies.foreach { cookie =>
-      create(cookie, target)
-        .filter(checkNotPublicSuffix)
-        .filter(it => domainMatches(it.domain, target.host))
-        .foreach(store)
-    }
+        cookies.foreach { cookie =>
+          create(cookie, target)
+            .filter(checkNotPublicSuffix)
+            .filter(it => domainMatches(it.domain, target.host))
+            .foreach(store)
+        }
 
     this
   }

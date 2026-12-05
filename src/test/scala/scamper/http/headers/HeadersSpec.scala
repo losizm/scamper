@@ -38,8 +38,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setAccept("text/html; q=0.9", "text/plain; q=0.1")
     assert(req2.hasAccept)
-    assert(req2.accept == Seq[MediaRange]("text/html; q=0.9", "text/plain; q=0.1"))
-    assert(req2.acceptOption.contains(Seq[MediaRange]("text/html; q=0.9", "text/plain; q=0.1")))
+    assert(req2.accept == Seq(MediaRange("text/html; q=0.9"), MediaRange("text/plain; q=0.1")))
+    assert(req2.acceptOption.contains(Seq(MediaRange("text/html; q=0.9"), MediaRange("text/plain; q=0.1"))))
     assert(req2.acceptRemoved == req1)
     assert(req2.getHeaderValue("Accept").contains("text/html; q=0.9, text/plain; q=0.1"))
   }
@@ -53,8 +53,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setAcceptCharset("utf-8; q=0.9", "ascii; q=0.1")
     assert(req2.hasAcceptCharset)
-    assert(req2.acceptCharset == Seq[CharsetRange]("utf-8; q=0.9", "ascii; q=0.1"))
-    assert(req2.acceptCharsetOption.contains(Seq[CharsetRange]("utf-8; q=0.9", "ascii; q=0.1")))
+    assert(req2.acceptCharset == Seq("utf-8; q=0.9", "ascii; q=0.1").map(CharsetRange.parse))
+    assert(req2.acceptCharsetOption.contains(Seq("utf-8; q=0.9", "ascii; q=0.1").map(CharsetRange.parse)))
     assert(req2.acceptCharsetRemoved == req1)
     assert(req2.getHeaderValue("Accept-Charset").contains("utf-8; q=0.9, ascii; q=0.1"))
   }
@@ -68,8 +68,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setAcceptEncoding("gzip; q=0.9", "deflate; q=0.1")
     assert(req2.hasAcceptEncoding)
-    assert(req2.acceptEncoding == Seq[ContentCodingRange]("gzip; q=0.9", "deflate; q=0.1"))
-    assert(req2.acceptEncodingOption.contains(Seq[ContentCodingRange]("gzip; q=0.9", "deflate; q=0.1")))
+    assert(req2.acceptEncoding == Seq("gzip; q=0.9", "deflate; q=0.1").map(ContentCodingRange.parse))
+    assert(req2.acceptEncodingOption.contains(Seq("gzip; q=0.9", "deflate; q=0.1").map(ContentCodingRange.parse)))
     assert(req2.acceptEncodingRemoved == req1)
     assert(req2.getHeaderValue("Accept-Encoding").contains("gzip; q=0.9, deflate; q=0.1"))
   }
@@ -83,8 +83,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setAcceptLanguage("en-US; q=0.9", "en-GB; q=0.1")
     assert(req2.hasAcceptLanguage)
-    assert(req2.acceptLanguage == Seq[LanguageRange]("en-US; q=0.9", "en-GB; q=0.1"))
-    assert(req2.acceptLanguageOption.contains(Seq[LanguageRange]("en-US; q=0.9", "en-GB; q=0.1")))
+    assert(req2.acceptLanguage == Seq("en-US; q=0.9", "en-GB; q=0.1").map(LanguageRange.parse))
+    assert(req2.acceptLanguageOption.contains(Seq("en-US; q=0.9", "en-GB; q=0.1").map(LanguageRange.parse)))
     assert(req2.acceptLanguageRemoved == req1)
     assert(req2.getHeaderValue("Accept-Language").contains("en-US; q=0.9, en-GB; q=0.1"))
   }
@@ -98,8 +98,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val res2 = res1.setAcceptPatch("text/plain", "application/octet-stream")
     assert(res2.hasAcceptPatch)
-    assert(res2.acceptPatch == Seq[MediaType]("text/plain", "application/octet-stream"))
-    assert(res2.acceptPatchOption.contains(Seq[MediaType]("text/plain", "application/octet-stream")))
+    assert(res2.acceptPatch == Seq(MediaType("text/plain"), MediaType("application/octet-stream")))
+    assert(res2.acceptPatchOption.contains(Seq(MediaType("text/plain"), MediaType("application/octet-stream"))))
     assert(res2.acceptPatchRemoved == res1)
     assert(res2.getHeaderValue("Accept-Patch").contains("text/plain, application/octet-stream"))
   }
@@ -158,8 +158,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setCacheControl("max-age=600", "no-cache")
     assert(req2.hasCacheControl)
-    assert(req2.cacheControl == Seq[CacheDirective]("max-age=600", "no-cache"))
-    assert(req2.cacheControlOption.contains(Seq[CacheDirective]("max-age=600", "no-cache")))
+    assert(req2.cacheControl == Seq("max-age=600", "no-cache").map(CacheDirective.parse))
+    assert(req2.cacheControlOption.contains(Seq("max-age=600", "no-cache").map(CacheDirective.parse)))
     assert(req2.cacheControlRemoved == req1)
     assert(req2.getHeaderValue("Cache-Control").contains("max-age=600, no-cache"))
 
@@ -171,8 +171,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val res2 = res1.setCacheControl("no-store", "no-transform")
     assert(res2.hasCacheControl)
-    assert(res2.cacheControl == Seq[CacheDirective]("no-store", "no-transform"))
-    assert(res2.cacheControlOption.contains(Seq[CacheDirective]("no-store", "no-transform")))
+    assert(res2.cacheControl == Seq("no-store", "no-transform").map(CacheDirective.parse))
+    assert(res2.cacheControlOption.contains(Seq("no-store", "no-transform").map(CacheDirective.parse)))
     assert(res2.cacheControlRemoved == res1)
     assert(res2.getHeaderValue("Cache-Control").contains("no-store, no-transform"))
   }
@@ -229,8 +229,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setContentEncoding("deflate", "gzip")
     assert(req2.hasContentEncoding)
-    assert(req2.contentEncoding == Seq[ContentCoding]("deflate", "gzip"))
-    assert(req2.contentEncodingOption.contains(Seq[ContentCoding]("deflate", "gzip")))
+    assert(req2.contentEncoding == Seq(ContentCoding("deflate"), ContentCoding("gzip")))
+    assert(req2.contentEncodingOption.contains(Seq("deflate", "gzip").map(ContentCoding(_))))
     assert(req2.contentEncodingRemoved == req1)
     assert(req2.getHeaderValue("Content-Encoding").contains("deflate, gzip"))
 
@@ -242,8 +242,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val res2 = res1.setContentEncoding("deflate", "gzip")
     assert(res2.hasContentEncoding)
-    assert(res2.contentEncoding == Seq[ContentCoding]("deflate", "gzip"))
-    assert(res2.contentEncodingOption.contains(Seq[ContentCoding]("deflate", "gzip")))
+    assert(res2.contentEncoding == Seq(ContentCoding("deflate"), ContentCoding("gzip")))
+    assert(res2.contentEncodingOption.contains(Seq(ContentCoding("deflate"), ContentCoding("gzip"))))
     assert(res2.contentEncodingRemoved == res1)
     assert(res2.getHeaderValue("Content-Encoding").contains("deflate, gzip"))
   }
@@ -257,8 +257,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setContentLanguage("en-US", "en-GB")
     assert(req2.hasContentLanguage)
-    assert(req2.contentLanguage == Seq[LanguageTag]("en-US", "en-GB"))
-    assert(req2.contentLanguageOption.contains(Seq[LanguageTag]("en-US", "en-GB")))
+    assert(req2.contentLanguage == Seq("en-US", "en-GB").map(LanguageTag.parse))
+    assert(req2.contentLanguageOption.contains(Seq("en-US", "en-GB").map(LanguageTag.parse)))
     assert(req2.contentLanguageRemoved == req1)
     assert(req2.getHeaderValue("Content-Language").contains("en-US, en-GB"))
 
@@ -270,8 +270,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val res2 = res1.setContentLanguage("en-US", "en-GB")
     assert(res2.hasContentLanguage)
-    assert(res2.contentLanguage == Seq[LanguageTag]("en-US", "en-GB"))
-    assert(res2.contentLanguageOption.contains(Seq[LanguageTag]("en-US", "en-GB")))
+    assert(res2.contentLanguage == Seq("en-US", "en-GB").map(LanguageTag.parse))
+    assert(res2.contentLanguageOption.contains(Seq("en-US", "en-GB").map(LanguageTag.parse)))
     assert(res2.contentLanguageRemoved == res1)
     assert(res2.getHeaderValue("Content-Language").contains("en-US, en-GB"))
   }
@@ -672,8 +672,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setPragma("no-cache")
     assert(req2.hasPragma)
-    assert(req2.pragma == Seq[PragmaDirective]("no-cache"))
-    assert(req2.pragmaOption.contains(Seq[PragmaDirective]("no-cache")))
+    assert(req2.pragma == Seq("no-cache").map(PragmaDirective.parse))
+    assert(req2.pragmaOption.contains(Seq("no-cache").map(PragmaDirective.parse)))
     assert(req2.pragmaRemoved == req1)
     assert(req2.getHeaderValue("Pragma").contains("no-cache"))
   }
@@ -687,8 +687,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setPrefer("lenient", "respond-async", "wait=10")
     assert(req2.hasPrefer)
-    assert(req2.prefer == Seq[Preference]("lenient", "respond-async", "wait=10"))
-    assert(req2.preferOption.contains(Seq[Preference]("lenient", "respond-async", "wait=10")))
+    assert(req2.prefer == Seq("lenient", "respond-async", "wait=10").map(Preference.parse))
+    assert(req2.preferOption.contains(Seq("lenient", "respond-async", "wait=10").map(Preference.parse)))
     assert(req2.preferRemoved == req1)
     assert(req2.getHeaderValue("Prefer").contains("lenient, respond-async, wait=10"))
   }
@@ -702,8 +702,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val res2 = res1.setPreferenceApplied("lenient", "respond-async", "wait=10")
     assert(res2.hasPreferenceApplied)
-    assert(res2.preferenceApplied == Seq[Preference]("lenient", "respond-async", "wait=10"))
-    assert(res2.preferenceAppliedOption.contains(Seq[Preference]("lenient", "respond-async", "wait=10")))
+    assert(res2.preferenceApplied == Seq("lenient", "respond-async", "wait=10").map(Preference.parse))
+    assert(res2.preferenceAppliedOption.contains(Seq("lenient", "respond-async", "wait=10").map(Preference.parse)))
     assert(res2.preferenceAppliedRemoved == res1)
     assert(res2.getHeaderValue("Preference-Applied").contains("lenient, respond-async, wait=10"))
   }
@@ -777,8 +777,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setTE("gzip; q=0.9", "deflate; q=0.1")
     assert(req2.hasTE)
-    assert(req2.te == Seq[TransferCodingRange]("gzip; q=0.9", "deflate; q=0.1"))
-    assert(req2.teOption.contains(Seq[TransferCodingRange]("gzip; q=0.9", "deflate; q=0.1")))
+    assert(req2.te == Seq("gzip; q=0.9", "deflate; q=0.1").map(TransferCodingRange.parse))
+    assert(req2.teOption.contains(Seq("gzip; q=0.9", "deflate; q=0.1").map(TransferCodingRange.parse)))
     assert(req2.teRemoved == req1)
     assert(req2.getHeaderValue("TE").contains("gzip; q=0.9, deflate; q=0.1"))
   }
@@ -820,8 +820,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setTransferEncoding("deflate", "gzip")
     assert(req2.hasTransferEncoding)
-    assert(req2.transferEncoding == Seq[TransferCoding]("deflate", "gzip"))
-    assert(req2.transferEncodingOption.contains(Seq[TransferCoding]("deflate", "gzip")))
+    assert(req2.transferEncoding == Seq("deflate", "gzip").map(TransferCoding.parse))
+    assert(req2.transferEncodingOption.contains(Seq("deflate", "gzip").map(TransferCoding.parse)))
     assert(req2.transferEncodingRemoved == req1)
     assert(req2.getHeaderValue("Transfer-Encoding").contains("deflate, gzip"))
 
@@ -833,8 +833,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val res2 = res1.setTransferEncoding("deflate", "gzip")
     assert(res2.hasTransferEncoding)
-    assert(res2.transferEncoding == Seq[TransferCoding]("deflate", "gzip"))
-    assert(res2.transferEncodingOption.contains(Seq[TransferCoding]("deflate", "gzip")))
+    assert(res2.transferEncoding == Seq("deflate", "gzip").map(TransferCoding.parse))
+    assert(res2.transferEncodingOption.contains(Seq("deflate", "gzip").map(TransferCoding.parse)))
     assert(res2.transferEncodingRemoved == res1)
     assert(res2.getHeaderValue("Transfer-Encoding").contains("deflate, gzip"))
   }
@@ -848,8 +848,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setUpgrade("websocket", "h2c")
     assert(req2.hasUpgrade)
-    assert(req2.upgrade == Seq[Protocol]("websocket", "h2c"))
-    assert(req2.upgradeOption.contains(Seq[Protocol]("websocket", "h2c")))
+    assert(req2.upgrade == Seq("websocket", "h2c").map(Protocol.parse))
+    assert(req2.upgradeOption.contains(Seq("websocket", "h2c").map(Protocol.parse)))
     assert(req2.upgradeRemoved == req1)
     assert(req2.getHeaderValue("Upgrade").contains("websocket, h2c"))
 
@@ -861,8 +861,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val res2 = res1.setUpgrade("websocket", "h2c")
     assert(res2.hasUpgrade)
-    assert(res2.upgrade == Seq[Protocol]("websocket", "h2c"))
-    assert(res2.upgradeOption.contains(Seq[Protocol]("websocket", "h2c")))
+    assert(res2.upgrade == Seq("websocket", "h2c").map(Protocol.parse))
+    assert(res2.upgradeOption.contains(Seq("websocket", "h2c").map(Protocol.parse)))
     assert(res2.upgradeRemoved == res1)
     assert(res2.getHeaderValue("Upgrade").contains("websocket, h2c"))
   }
@@ -906,8 +906,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val req2 = req1.setVia("1.0 abc", "1.1 xyz")
     assert(req2.hasVia)
-    assert(req2.via == Seq[ViaType]("1.0 abc", "1.1 xyz"))
-    assert(req2.viaOption.contains(Seq[ViaType]("1.0 abc", "1.1 xyz")))
+    assert(req2.via == Seq("1.0 abc", "1.1 xyz").map(ViaType.parse))
+    assert(req2.viaOption.contains(Seq("1.0 abc", "1.1 xyz").map(ViaType.parse)))
     assert(req2.viaRemoved == req1)
     assert(req2.getHeaderValue("Via").contains("1.0 abc, 1.1 xyz"))
 
@@ -919,8 +919,8 @@ class HeadersSpec extends org.scalatest.flatspec.AnyFlatSpec:
 
     val res2 = res1.setVia("1.0 abc", "1.1 xyz")
     assert(res2.hasVia)
-    assert(res2.via == Seq[ViaType]("1.0 abc", "1.1 xyz"))
-    assert(res2.viaOption.contains(Seq[ViaType]("1.0 abc", "1.1 xyz")))
+    assert(res2.via == Seq("1.0 abc", "1.1 xyz").map(ViaType.parse))
+    assert(res2.viaOption.contains(Seq("1.0 abc", "1.1 xyz").map(ViaType.parse)))
     assert(res2.viaRemoved == res1)
     assert(res2.getHeaderValue("Via").contains("1.0 abc, 1.1 xyz"))
   }

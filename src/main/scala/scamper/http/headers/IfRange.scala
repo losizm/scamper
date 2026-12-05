@@ -21,7 +21,7 @@ import java.time.Instant
 
 import scala.util.Try
 
-import scamper.http.types.EntityTag
+import scamper.http.types.{ EntityTag, EntityTagParam }
 
 /** Adds standardized access to If-Range header. */
 given toIfRange: Conversion[HttpRequest, IfRange] = IfRange(_)
@@ -49,12 +49,12 @@ class IfRange(request: HttpRequest) extends AnyVal:
     }
 
   /** Creates new request with If-Range header set to supplied value. */
-  def setIfRange(value: Either[EntityTag, Instant]): HttpRequest =
+  def setIfRange(value: Either[EntityTagParam, Instant]): HttpRequest =
     value.fold(setIfRange, setIfRange)
 
   /** Creates new request with If-Range header set to supplied value. */
-  def setIfRange(value: EntityTag): HttpRequest =
-    request.putHeaders(Header("If-Range", value.toString))
+  def setIfRange(value: EntityTagParam): HttpRequest =
+    request.putHeaders(Header("If-Range", renderEntityTag(value).toString))
 
   /** Creates new request with If-Range header set to supplied value. */
   def setIfRange(value: Instant): HttpRequest =

@@ -41,11 +41,11 @@ class Allow(response: HttpResponse) extends AnyVal:
       .map(_.map(RequestMethod.apply))
 
   /** Creates new response with Allow header set to supplied values. */
-  def setAllow(values: Seq[RequestMethod]): HttpResponse =
+  def setAllow(values: Seq[RequestMethodParam]): HttpResponse =
     response.putHeaders(Header("Allow", values.mkString(", ")))
 
   /** Creates new response with Allow header set to supplied values. */
-  def setAllow(one: RequestMethod, more: RequestMethod*): HttpResponse =
+  def setAllow(one: RequestMethodParam, more: RequestMethodParam*): HttpResponse =
     setAllow(one +: more)
 
   /** Creates new response with Allow header removed. */

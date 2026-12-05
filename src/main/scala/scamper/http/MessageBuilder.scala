@@ -18,6 +18,8 @@ package http
 
 import java.io.InputStream
 
+import scala.collection.mutable.HashSet as MutableSet
+
 /** Provides builder pattern for HTTP message. */
 trait MessageBuilder[T <: HttpMessage]:
   this: T =>
@@ -32,6 +34,19 @@ trait MessageBuilder[T <: HttpMessage]:
   def setStartLine(startLine: this.LineType): T
 
   /**
+   * Creates message with supplied header.
+   *
+   * @param name header name
+   * @param value header value
+   *
+   * @return new message
+   *
+   * @note All previous headers with same name are removed.
+   */
+  def setHeader(name: String, value: HeaderValueParam): T =
+    putHeaders(Header(name, value))
+
+  /**
    * Creates message with supplied headers.
    *
    * @param headers message headers
@@ -40,7 +55,7 @@ trait MessageBuilder[T <: HttpMessage]:
    *
    * @note All previous headers are removed.
    */
-  def setHeaders(headers: Seq[Header]): T
+  def setHeaders(headers: Seq[HeaderParam]): T
 
   /**
    * Creates message with supplied headers.
@@ -52,8 +67,19 @@ trait MessageBuilder[T <: HttpMessage]:
    *
    * @note All previous headers are removed.
    */
-  def setHeaders(one: Header, more: Header*): T =
+  def setHeaders(one: HeaderParam, more: HeaderParam*): T =
     setHeaders(one +: more)
+
+  /**
+   * Creates message with additional header.
+   *
+   * @param name header name
+   * @param value header value
+   *
+   * @return new message
+   */
+  def addHeader(name: String, value: HeaderValueParam): T =
+    addHeaders(Header(name, value))
 
   /**
    * Creates message with additional headers.
@@ -62,7 +88,7 @@ trait MessageBuilder[T <: HttpMessage]:
    *
    * @return new message
    */
-  def addHeaders(headers: Seq[Header]): T =
+  def addHeaders(headers: Seq[HeaderParam]): T =
     headers.isEmpty match
       case true  => this
       case false => setHeaders(this.headers ++ headers)
@@ -75,7 +101,7 @@ trait MessageBuilder[T <: HttpMessage]:
    *
    * @return new message
    */
-  def addHeaders(one: Header, more: Header*): T =
+  def addHeaders(one: HeaderParam, more: HeaderParam*): T =
     addHeaders(one +: more)
 
   /**
@@ -87,12 +113,17 @@ trait MessageBuilder[T <: HttpMessage]:
    *
    * @note All previous headers with same name are removed.
    */
-  def putHeaders(headers: Seq[Header]): T =
+  def putHeaders(headers: Seq[HeaderParam]): T =
     headers.isEmpty match
       case true  => this
       case false =>
-        val names = headers.map(_.name).distinct
-        setHeaders { this.headers.filterNot(h => names.exists(h.name.equalsIgnoreCase)) ++ headers }
+        var names = MutableSet[String]()
+        val rendered = headers.map { param =>
+          val header = renderHeader(param)
+          names += header.name
+          header
+        }
+        setHeaders { this.headers.filterNot(h => names.exists(h.name.equalsIgnoreCase)) ++ rendered }
 
   /**
    * Creates message with supplied headers.
@@ -104,7 +135,7 @@ trait MessageBuilder[T <: HttpMessage]:
    *
    * @note All previous headers with same name are removed.
    */
-  def putHeaders(one: Header, more: Header*): T =
+  def putHeaders(one: HeaderParam, more: HeaderParam*): T =
     putHeaders(one +: more)
 
   /**
@@ -137,37 +168,7 @@ trait MessageBuilder[T <: HttpMessage]:
    *
    * @return new message
    */
-  def setBody(body: Entity): T
-
-  /**
-   * Creates message with supplied body.
-   *
-   * @param body message body
-   *
-   * @return new message
-   */
-  def setBody(body: InputStream): T =
-    setBody(Entity(body))
-
-  /**
-   * Creates message with supplied body.
-   *
-   * @param body message body
-   *
-   * @return new message
-   */
-  def setBody(body: Array[Byte]): T =
-    setBody(Entity(body))
-
-  /**
-   * Creates message with supplied body.
-   *
-   * @param body message body
-   *
-   * @return new message
-   */
-  def setBody(body: String): T =
-    setBody(Entity(body))
+  def setBody(body: EntityParam): T
 
   /**
    * Creates message with supplied attributes.

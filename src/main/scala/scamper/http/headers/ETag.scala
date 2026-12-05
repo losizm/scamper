@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.EntityTag
+import scamper.http.types.{ EntityTag, EntityTagParam }
 
 /** Adds standardized access to ETag header. */
 given toETag: Conversion[HttpResponse, ETag] = ETag(_)
@@ -41,8 +41,8 @@ class ETag(response: HttpResponse) extends AnyVal:
     response.getHeaderValue("ETag").map(EntityTag.parse)
 
   /** Creates new response with ETag header set to supplied value. */
-  def setETag(value: EntityTag): HttpResponse =
-    response.putHeaders(Header("ETag", value.toString))
+  def setETag(value: EntityTagParam): HttpResponse =
+    response.putHeaders(Header("ETag", renderEntityTag(value).toString))
 
   /** Creates new response with ETag header removed. */
   def eTagRemoved: HttpResponse =

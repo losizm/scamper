@@ -17,7 +17,7 @@ package scamper
 package http
 package headers
 
-import scamper.http.types.WarningType
+import scamper.http.types.{ WarningType, WarningTypeParam }
 
 /** Adds standardized access to Warning header. */
 given toWarning[T <: HttpMessage]: Conversion[T, Warning[T]] = Warning(_)
@@ -41,11 +41,11 @@ class Warning[T <: HttpMessage](message: T) extends AnyVal:
     message.getHeaderValue("Warning").map(WarningType.parseAll)
 
   /** Creates new message with Warning header set to supplied values. */
-  def setWarning(values: Seq[WarningType]): T =
-    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Warning", values.mkString(", ")))
+  def setWarning(values: Seq[WarningTypeParam]): T =
+    message.asInstanceOf[MessageBuilder[T]].putHeaders(Header("Warning", values.map(renderWarningType).mkString(", ")))
 
   /** Creates new message with Warning header set to supplied values. */
-  def setWarning(one: WarningType, more: WarningType*): T =
+  def setWarning(one: WarningTypeParam, more: WarningTypeParam*): T =
     setWarning(one +: more)
 
   /** Creates new message with Warning header removed. */
