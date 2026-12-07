@@ -19,10 +19,10 @@ package headers
 
 import java.time.Instant
 
-/** Adds standardized access to Date header. */
+/** Provides type-based access to Date header. */
 given toDate[T <: HttpMessage]: Conversion[T, Date[T]] = Date(_)
 
-/** Adds standardized access to Date header. */
+/** Provides type-based access to Date header. */
 class Date[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Date header. */
   def hasDate: Boolean =

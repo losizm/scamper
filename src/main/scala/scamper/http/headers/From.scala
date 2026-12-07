@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to From header. */
+/** Provides type-based access to From header. */
 given toFrom: Conversion[HttpRequest, From] = From(_)
 
-/** Adds standardized access to From header. */
+/** Provides type-based access to From header. */
 class From(request: HttpRequest) extends AnyVal:
   /** Tests for From header. */
   def hasFrom: Boolean =

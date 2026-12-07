@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ ProductType, ProductTypeParam }
 
-/** Adds standardized access to User-Agent header. */
+/** Provides type-based access to User-Agent header. */
 given toUserAgent: Conversion[HttpRequest, UserAgent] = UserAgent(_)
 
-/** Adds standardized access to User-Agent header. */
+/** Provides type-based access to User-Agent header. */
 class UserAgent(request: HttpRequest) extends AnyVal:
   /** Tests for User-Agent header. */
   def hasUserAgent: Boolean =

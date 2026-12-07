@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Connection header. */
+/** Provides type-based access to Connection header. */
 given toConnection[T <: HttpMessage]: Conversion[T, Connection[T]] = Connection(_)
 
-/** Adds standardized access to Connection header. */
+/** Provides type-based access to Connection header. */
 class Connection[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Connection header. */
   def hasConnection: Boolean =

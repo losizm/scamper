@@ -19,10 +19,10 @@ package headers
 
 import java.time.Instant
 
-/** Adds standardized access to Expires header. */
+/** Provides type-based access to Expires header. */
 given toExpires: Conversion[HttpResponse, Expires] = Expires(_)
 
-/** Adds standardized access to Expires header. */
+/** Provides type-based access to Expires header. */
 class Expires(response: HttpResponse) extends AnyVal:
   /** Tests for Expires header. */
   def hasExpires: Boolean =

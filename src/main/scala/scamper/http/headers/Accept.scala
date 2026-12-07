@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ MediaRange, MediaRangeParam }
 
-/** Adds standardized access to Accept header. */
+/** Provides type-based access to Accept header. */
 given toAccept: Conversion[HttpRequest, Accept] = Accept(_)
 
-/** Adds standardized access to Accept header. */
+/** Provides type-based access to Accept header. */
 class Accept(request: HttpRequest) extends AnyVal:
   /** Tests for Accept header. */
   def hasAccept: Boolean =

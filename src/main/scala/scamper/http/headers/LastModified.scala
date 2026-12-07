@@ -19,10 +19,10 @@ package headers
 
 import java.time.Instant
 
-/** Adds standardized access to Last-Modified header. */
+/** Provides type-based access to Last-Modified header. */
 given toLastModified: Conversion[HttpResponse, LastModified] = LastModified(_)
 
-/** Adds standardized access to Last-Modified header. */
+/** Provides type-based access to Last-Modified header. */
 class LastModified(response: HttpResponse) extends AnyVal:
   /** Tests for Last-Modified header. */
   def hasLastModified: Boolean =

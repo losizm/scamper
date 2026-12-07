@@ -17,10 +17,10 @@ package scamper
 package http
 package auth
 
-/** Adds standardized access to Authentication-Info header. */
+/** Provides type-based access to Authentication-Info header. */
 given toAuthenticationInfo: Conversion[HttpResponse, AuthenticationInfo] =  AuthenticationInfo(_)
 
-/** Adds standardized access to Authentication-Info header. */
+/** Provides type-based access to Authentication-Info header. */
 class AuthenticationInfo(response: HttpResponse) extends AnyVal:
   /** Tests for Authentication-Info header. */
   def hasAuthenticationInfo: Boolean =

@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Early-Data header. */
+/** Provides type-based access to Early-Data header. */
 given toEarlyData: Conversion[HttpRequest, EarlyData] = EarlyData(_)
 
-/** Adds standardized access to Early-Data header. */
+/** Provides type-based access to Early-Data header. */
 class EarlyData(request: HttpRequest) extends AnyVal:
   /** Tests for Early-Data header. */
   def hasEarlyData: Boolean =

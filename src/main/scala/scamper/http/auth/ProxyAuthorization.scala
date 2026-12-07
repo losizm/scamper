@@ -17,10 +17,10 @@ package scamper
 package http
 package auth
 
-/** Adds standardized access to Proxy-Authorization header. */
+/** Provides type-based access to Proxy-Authorization header. */
 given toProxyAuthorization: Conversion[HttpRequest, ProxyAuthorization] = ProxyAuthorization(_)
 
-/** Adds standardized access to Proxy-Authorization header. */
+/** Provides type-based access to Proxy-Authorization header. */
 class ProxyAuthorization(request: HttpRequest) extends AnyVal:
   /** Tests for Proxy-Authorization header. */
   def hasProxyAuthorization: Boolean =

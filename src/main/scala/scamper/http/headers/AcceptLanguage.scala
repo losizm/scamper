@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ LanguageRange, LanguageRangeParam }
 
-/** Adds standardized access to Accept-Language header. */
+/** Provides type-based access to Accept-Language header. */
 given toAcceptLanguage: Conversion[HttpRequest, AcceptLanguage] = AcceptLanguage(_)
 
-/** Adds standardized access to Accept-Language header. */
+/** Provides type-based access to Accept-Language header. */
 class AcceptLanguage(request: HttpRequest) extends AnyVal:
   /** Tests for Accept-Language header. */
   def hasAcceptLanguage: Boolean =

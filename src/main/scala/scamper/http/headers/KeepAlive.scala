@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ KeepAliveParameters, KeepAliveParametersParam }
 
-/** Adds standardized access to Keep-Alive header. */
+/** Provides type-based access to Keep-Alive header. */
 given toKeepAlive[T <: HttpMessage]: Conversion[T, KeepAlive[T]] = KeepAlive(_)
 
-/** Adds standardized access to Keep-Alive header. */
+/** Provides type-based access to Keep-Alive header. */
 class KeepAlive[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Keep-Alive header. */
   def hasKeepAlive: Boolean =

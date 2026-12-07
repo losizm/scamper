@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Trailer header. */
+/** Provides type-based access to Trailer header. */
 given toTrailer[T <: HttpMessage]: Conversion[T, Trailer[T]] = Trailer(_)
 
-/** Adds standardized access to Trailer header. */
+/** Provides type-based access to Trailer header. */
 class Trailer[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Trailer header. */
   def hasTrailer: Boolean =

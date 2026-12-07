@@ -17,10 +17,10 @@ package scamper
 package http
 package websocket
 
-/** Adds standardized access to Sec-WebSocket-Version-Client header. */
+/** Provides type-based access to Sec-WebSocket-Version-Client header. */
 given toSecWebSocketVersionClient: Conversion[HttpRequest, SecWebSocketVersionClient] = SecWebSocketVersionClient(_)
 
-/** Adds standardized access to Sec-WebSocket-Version-Client header. */
+/** Provides type-based access to Sec-WebSocket-Version-Client header. */
 class SecWebSocketVersionClient(request: HttpRequest) extends AnyVal:
   /** Tests for Sec-WebSocket-Version-Client header. */
   def hasSecWebSocketVersionClient: Boolean =

@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ CharsetRange, CharsetRangeParam }
 
-/** Adds standardized access to Accept-Charset header. */
+/** Provides type-based access to Accept-Charset header. */
 given toAcceptCharset: Conversion[HttpRequest, AcceptCharset] = AcceptCharset(_)
 
-/** Adds standardized access to Accept-Charset header. */
+/** Provides type-based access to Accept-Charset header. */
 class AcceptCharset(request: HttpRequest) extends AnyVal:
   /** Tests for Accept-Charset header. */
   def hasAcceptCharset: Boolean =

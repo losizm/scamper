@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Location header. */
+/** Provides type-based access to Location header. */
 given toLocation: Conversion[HttpResponse, Location] = Location(_)
 
-/** Adds standardized access to Location header. */
+/** Provides type-based access to Location header. */
 class Location(response: HttpResponse) extends AnyVal:
   /** Tests for Location header. */
   def hasLocation: Boolean =

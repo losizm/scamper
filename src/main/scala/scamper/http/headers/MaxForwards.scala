@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Max-Forwards header. */
+/** Provides type-based access to Max-Forwards header. */
 given toMaxForwards: Conversion[HttpRequest, MaxForwards] = MaxForwards(_)
 
-/** Adds standardized access to Max-Forwards header. */
+/** Provides type-based access to Max-Forwards header. */
 class MaxForwards(request: HttpRequest) extends AnyVal:
   /** Tests for Max-Forwards header. */
   def hasMaxForwards: Boolean =

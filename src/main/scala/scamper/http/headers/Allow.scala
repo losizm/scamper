@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Allow header. */
+/** Provides type-based access to Allow header. */
 given toAllow: Conversion[HttpResponse, Allow] = Allow(_)
 
-/** Adds standardized access to Allow header. */
+/** Provides type-based access to Allow header. */
 class Allow(response: HttpResponse) extends AnyVal:
   /** Tests for Allow header. */
   def hasAllow: Boolean =

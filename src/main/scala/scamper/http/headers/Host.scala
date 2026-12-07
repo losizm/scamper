@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Host header. */
+/** Provides type-based access to Host header. */
 given toHost: Conversion[HttpRequest, Host] = Host(_)
 
-/** Adds standardized access to Host header. */
+/** Provides type-based access to Host header. */
 class Host(request: HttpRequest) extends AnyVal:
   /** Tests for Host header. */
   def hasHost: Boolean =

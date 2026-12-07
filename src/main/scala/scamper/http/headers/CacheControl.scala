@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ CacheDirective, CacheDirectiveParam }
 
-/** Adds standardized access to Cache-Control header. */
+/** Provides type-based access to Cache-Control header. */
 given toCacheControl[T <: HttpMessage]: Conversion[T, CacheControl[T]] = CacheControl(_)
 
-/** Adds standardized access to Cache-Control header. */
+/** Provides type-based access to Cache-Control header. */
 class CacheControl[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Cache-Control header. */
   def hasCacheControl: Boolean =

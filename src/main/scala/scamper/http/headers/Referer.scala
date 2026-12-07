@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Referer header. */
+/** Provides type-based access to Referer header. */
 given toReferer: Conversion[HttpRequest, Referer] = Referer(_)
 
-/** Adds standardized access to Referer header. */
+/** Provides type-based access to Referer header. */
 class Referer(request: HttpRequest) extends AnyVal:
   /** Tests for Referer header. */
   def hasReferer: Boolean =

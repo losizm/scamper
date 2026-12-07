@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ ContentCoding, ContentCodingParam }
 
-/** Adds standardized access to Content-Encoding header. */
+/** Provides type-based access to Content-Encoding header. */
 given toContentEncoding[T <: HttpMessage]: Conversion[T, ContentEncoding[T]] = ContentEncoding(_)
 
-/** Adds standardized access to Content-Encoding header. */
+/** Provides type-based access to Content-Encoding header. */
 class ContentEncoding[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Content-Encoding header. */
   def hasContentEncoding: Boolean =

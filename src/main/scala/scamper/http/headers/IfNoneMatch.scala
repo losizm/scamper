@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ EntityTag, EntityTagParam }
 
-/** Adds standardized access to If-None-Match header. */
+/** Provides type-based access to If-None-Match header. */
 given toIfNoneMatch: Conversion[HttpRequest, IfNoneMatch] = IfNoneMatch(_)
 
-/** Adds standardized access to If-None-Match header. */
+/** Provides type-based access to If-None-Match header. */
 class IfNoneMatch(request: HttpRequest) extends AnyVal:
   /** Tests for If-None-Match header. */
   def hasIfNoneMatch: Boolean =

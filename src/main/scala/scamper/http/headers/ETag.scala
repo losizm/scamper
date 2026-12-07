@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ EntityTag, EntityTagParam }
 
-/** Adds standardized access to ETag header. */
+/** Provides type-based access to ETag header. */
 given toETag: Conversion[HttpResponse, ETag] = ETag(_)
 
-/** Adds standardized access to ETag header. */
+/** Provides type-based access to ETag header. */
 class ETag(response: HttpResponse) extends AnyVal:
   /** Tests for ETag header. */
   def hasETag: Boolean =

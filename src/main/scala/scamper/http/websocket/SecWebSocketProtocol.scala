@@ -17,10 +17,10 @@ package scamper
 package http
 package websocket
 
-/** Adds standardized access to Sec-WebSocket-Protocol header. */
+/** Provides type-based access to Sec-WebSocket-Protocol header. */
 given toSecWebSocketProtocol[T <: HttpMessage]: Conversion[T, SecWebSocketProtocol[T]] = SecWebSocketProtocol(_)
 
-/** Adds standardized access to Sec-WebSocket-Protocol header. */
+/** Provides type-based access to Sec-WebSocket-Protocol header. */
 class SecWebSocketProtocol[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Sec-WebSocket-Protocol header. */
   def hasSecWebSocketProtocol: Boolean =

@@ -17,10 +17,10 @@ package scamper
 package http
 package auth
 
-/** Adds standardized access to WWW-Authenticate header. */
+/** Provides type-based access to WWW-Authenticate header. */
 given toWwwAuthenticate: Conversion[HttpResponse, WwwAuthenticate] = WwwAuthenticate(_)
 
-/** Adds standardized access to WWW-Authenticate header. */
+/** Provides type-based access to WWW-Authenticate header. */
 class WwwAuthenticate(response: HttpResponse) extends AnyVal:
   /** Tests for WWW-Authenticate header. */
   def hasWwwAuthenticate: Boolean =

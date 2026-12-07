@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ Preference, PreferenceParam }
 
-/** Adds standardized access to Prefer header. */
+/** Provides type-based access to Prefer header. */
 given toPrefer: Conversion[HttpRequest, Prefer] = Prefer(_)
 
-/** Adds standardized access to Prefer header. */
+/** Provides type-based access to Prefer header. */
 class Prefer(request: HttpRequest) extends AnyVal:
   /** Tests for Prefer header. */
   def hasPrefer: Boolean =

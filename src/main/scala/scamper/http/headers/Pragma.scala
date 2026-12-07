@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ PragmaDirective, PragmaDirectiveParam }
 
-/** Adds standardized access to Pragma header. */
+/** Provides type-based access to Pragma header. */
 given toPragma: Conversion[HttpRequest, Pragma] = Pragma(_)
 
-/** Adds standardized access to Pragma header. */
+/** Provides type-based access to Pragma header. */
 class Pragma(request: HttpRequest) extends AnyVal:
   /** Tests for Pragma header. */
   def hasPragma: Boolean =

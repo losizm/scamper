@@ -17,10 +17,10 @@ package scamper
 package http
 package auth
 
-/** Adds standardized access to Proxy-Authentication-Info header. */
+/** Provides type-based access to Proxy-Authentication-Info header. */
 given toProxyAuthenticationInfo: Conversion[HttpResponse, ProxyAuthenticationInfo] = ProxyAuthenticationInfo(_)
 
-/** Adds standardized access to Proxy-Authentication-Info header. */
+/** Provides type-based access to Proxy-Authentication-Info header. */
 class ProxyAuthenticationInfo(response: HttpResponse) extends AnyVal:
   /** Tests for Proxy-Authentication-Info header. */
   def hasProxyAuthenticationInfo: Boolean =

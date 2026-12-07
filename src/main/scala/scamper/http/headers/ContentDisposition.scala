@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ DispositionType, DispositionTypeParam }
 
-/** Adds standardized access to Content-Disposition header. */
+/** Provides type-based access to Content-Disposition header. */
 given toContentDisposition: Conversion[HttpResponse, ContentDisposition] = ContentDisposition(_)
 
-/** Adds standardized access to Content-Disposition header. */
+/** Provides type-based access to Content-Disposition header. */
 class ContentDisposition(response: HttpResponse) extends AnyVal:
   /** Tests for Content-Disposition header. */
   def hasContentDisposition: Boolean =

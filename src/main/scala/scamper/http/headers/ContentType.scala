@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ MediaType, MediaTypeParam }
 
-/** Adds standardized access to Content-Type header. */
+/** Provides type-based access to Content-Type header. */
 given toContentType[T <: HttpMessage]: Conversion[T, ContentType[T]] = ContentType(_)
 
-/** Adds standardized access to Content-Type header. */
+/** Provides type-based access to Content-Type header. */
 class ContentType[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Content-Type header. */
   def hasContentType: Boolean =

@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Age header. */
+/** Provides type-based access to Age header. */
 given toAge: Conversion[HttpResponse, Age] = Age(_)
 
-/** Adds standardized access to Age header. */
+/** Provides type-based access to Age header. */
 class Age(response: HttpResponse) extends AnyVal:
   /** Tests for Age header. */
   def hasAge: Boolean =

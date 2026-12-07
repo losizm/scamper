@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ LinkType, LinkTypeParam }
 
-/** Adds standardized access to Link header. */
+/** Provides type-based access to Link header. */
 given toLink: Conversion[HttpResponse, Link] = Link(_)
 
-/** Adds standardized access to Link header. */
+/** Provides type-based access to Link header. */
 class Link(response: HttpResponse) extends AnyVal:
   /** Tests for Link header. */
   def hasLink: Boolean =

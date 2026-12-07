@@ -23,10 +23,10 @@ import scala.util.Try
 
 import scamper.http.types.{ EntityTag, EntityTagParam }
 
-/** Adds standardized access to If-Range header. */
+/** Provides type-based access to If-Range header. */
 given toIfRange: Conversion[HttpRequest, IfRange] = IfRange(_)
 
-/** Adds standardized access to If-Range header. */
+/** Provides type-based access to If-Range header. */
 class IfRange(request: HttpRequest) extends AnyVal:
   /** Tests for If-Range header. */
   def hasIfRange: Boolean =

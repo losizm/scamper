@@ -17,10 +17,10 @@ package scamper
 package http
 package headers
 
-/** Adds standardized access to Vary header. */
+/** Provides type-based access to Vary header. */
 given toVary: Conversion[HttpResponse, Vary] = Vary(_)
 
-/** Adds standardized access to Vary header. */
+/** Provides type-based access to Vary header. */
 class Vary(response: HttpResponse) extends AnyVal:
   /** Tests for Vary header. */
   def hasVary: Boolean =

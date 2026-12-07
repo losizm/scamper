@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ MediaType, MediaTypeParam }
 
-/** Adds standardized access to Accept-Patch header. */
+/** Provides type-based access to Accept-Patch header. */
 given toAcceptPatch: Conversion[HttpResponse, AcceptPatch] = AcceptPatch(_)
 
-/** Adds standardized access to Accept-Patch header. */
+/** Provides type-based access to Accept-Patch header. */
 class AcceptPatch(response: HttpResponse) extends AnyVal:
   /** Tests for Accept-Patch header. */
   def hasAcceptPatch: Boolean =

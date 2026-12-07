@@ -19,10 +19,10 @@ package headers
 
 import java.time.Instant
 
-/** Adds standardized access to If-Unmodified-Since header. */
+/** Provides type-based access to If-Unmodified-Since header. */
 given toIfUnmodifiedSince: Conversion[HttpRequest, IfUnmodifiedSince] = IfUnmodifiedSince(_)
 
-/** Adds standardized access to If-Unmodified-Since header. */
+/** Provides type-based access to If-Unmodified-Since header. */
 class IfUnmodifiedSince(request: HttpRequest) extends AnyVal:
   /** Tests for If-Unmodified-Since header. */
   def hasIfUnmodifiedSince: Boolean =

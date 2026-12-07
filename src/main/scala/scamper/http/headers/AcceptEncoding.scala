@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ ContentCodingRange, ContentCodingRangeParam }
 
-/** Adds standardized access to Accept-Encoding header. */
+/** Provides type-based access to Accept-Encoding header. */
 given toAcceptEncoding: Conversion[HttpRequest, AcceptEncoding] = AcceptEncoding(_)
 
-/** Adds standardized access to Accept-Encoding header. */
+/** Provides type-based access to Accept-Encoding header. */
 class AcceptEncoding(request: HttpRequest) extends AnyVal:
   /** Tests for Accept-Encoding header. */
   def hasAcceptEncoding: Boolean =

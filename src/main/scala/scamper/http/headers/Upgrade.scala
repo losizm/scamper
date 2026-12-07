@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ Protocol, ProtocolParam }
 
-/** Adds standardized access to Upgrade header. */
+/** Provides type-based access to Upgrade header. */
 given toUpgrade[T <: HttpMessage]: Conversion[T, Upgrade[T]] = Upgrade(_)
 
-/** Adds standardized access to Upgrade header. */
+/** Provides type-based access to Upgrade header. */
 class Upgrade[T <: HttpMessage](message: T) extends AnyVal:
   /** Tests for Upgrade header. */
   def hasUpgrade: Boolean =

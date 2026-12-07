@@ -19,10 +19,10 @@ package headers
 
 import scamper.http.types.{ ByteRange, ByteRangeParam }
 
-/** Adds standardized access to Range header. */
+/** Provides type-based access to Range header. */
 given toRange: Conversion[HttpRequest, Range] = Range(_)
 
-/** Adds standardized access to Range header. */
+/** Provides type-based access to Range header. */
 class Range(request: HttpRequest) extends AnyVal:
   /** Tests for Range header. */
   def hasRange: Boolean =
