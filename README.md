@@ -9,10 +9,10 @@ It includes client and server implementations along with WebSockets.
 
 ## Getting Started
 
-To get started, add **Scamper** to your sbt project&dagger;:
+To get started, add **Scamper** to your sbt project:
 
 ```scala
-libraryDependencies += "com.github.losizm" %% "scamper" % "44.0.0"
+libraryDependencies += "com.github.losizm" %% "scamper" % "45.0.0"
 ```
 
 **Scamper** uses SLF4J logging abstraction under the hood, so you'll need to
@@ -27,31 +27,27 @@ libraryDependencies += "ch.qos.logback" % "logback-classic" % "1.4.11"
 See [SLF4J Documentation](https://www.slf4j.org/manual.html#projectDep) for
 binding to other logging frameworks.
 
-_<small>&dagger; Scamper 23.0.0 and above are Scala 3 compatible. See previous
-releases for compatibility with Scala 2.12 and Scala 2.13.</small>_
-
-## Let's Scamper!
+## Examples
 
 As a quick introduction, two examples are presented here.
 
 The first creates, configures, and runs an HTTP server. The other uses an HTTP
-client to send requests to it.
+client to send requests to the server.
 
-See also [Developer Guide](DeveloperGuide.md) for a systematic review of the
+See also [Developer Guide](DeveloperGuide.md) for a systematic review of
 library.
 
 ### HTTP Server
 
-Here we build and run an HTTP server. It's a bit trite and only scratches the
-surface; however, it does capture the general programming style.
+Here we build and run an HTTP server. It's a trivial server; however, it
+captures the general programming style.
 
 ```scala
 import scala.concurrent.ExecutionContext.Implicits.global
 import scala.concurrent.Future
 import scala.concurrent.duration.DurationInt
-import scala.language.implicitConversions
-import scamper.http.{ *, given }
-import scamper.http.server.{ *, given }
+import scamper.http.{ BodyParser, HttpMessage, ResponseStatus }
+import scamper.http.server.ServerApplication
 import ResponseStatus.Registry.{ BadRequest, Ok }
 
 // Define utility to log HTTP messages
@@ -112,10 +108,8 @@ Next is the HTTP client. We send requests to the server created in the previous
 section.
 
 ```scala
-import scala.language.implicitConversions
-import scamper.http.{ *, given }
-import scamper.http.client.{ *, given }
-import scamper.http.types.{ *, given }
+import scamper.http.{ BodyParser, RequestMethod, setPlainBody }
+import scamper.http.client.ClientSettings
 import RequestMethod.Registry.{ Get, Post }
 
 // Define parser for incoming messages

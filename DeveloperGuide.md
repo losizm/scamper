@@ -38,145 +38,101 @@
 
 ## Introduction
 
-In here, we survey Scamper's core features in top to bottom fashion.
+In here, we survey Scamper's features in top to bottom fashion.
 
-See [README](README.md) for details on getting started and for a quick view at
-what the library offers.
+See [README](README.md) for details on getting started and a quick view of what
+the library offers.
 
 ## HTTP Messages
 
 At the core of **Scamper** is `HttpMessage`, which defines the fundamental
-characteristics of an HTTP message. `HttpRequest` and `HttpResponse`
-extend the specification to define characteristics specific to their respective
-message types.
+characteristics of an HTTP message. `HttpRequest` and `HttpResponse` extend the
+interface to further define their respective message types.
 
 ### Building Requests
 
-An `HttpRequest` can be created using a factory method defined in the companion
+An `HttpRequest` can be created using a constructor defined in the companion
 object, or you can start building from a `RequestMethod`.
 
 ```scala
-import scala.language.implicitConversions
-
 import scamper.http.RequestMethod.Registry.Get
-import scamper.http.headers.{ toAccept, toHost }
-import scamper.http.stringToUri
-import scamper.http.types.stringToMediaRange
 
 val req = Get("/motd")
-  .setHost("localhost:8080")
-  .setAccept("text/plain", "*/*; q=0.5")
+  .setHeader("Host", "localhost:8080")
+  .setHeader("Accept", "text/plain")
 ```
 
 ### Building Responses
 
-An `HttpResponse` can be created using a factory method defined in the companion
+An `HttpResponse` can be created using a constructor defined in the companion
 object, or you can start building from a `ResponseStatus`.
 
 ```scala
-import scala.language.implicitConversions
-
 import scamper.http.ResponseStatus.Registry.Ok
-import scamper.http.headers.{ toConnection, toContentType }
-import scamper.http.stringToEntity
-import scamper.http.types.stringToMediaType
 
 val res = Ok("There is an answer.")
-  .setContentType("text/plain")
-  .setConnection("close")
+  .setHeader("Content-Type", "text/plain")
+  .setHeader("Connection", "close")
 ```
 
-## Specialized Header Access
+## Message Headers
 
-`HttpMessage` provides a set of methods for generalized header access. Using
-these methods, the header name and value are each `String` values.
+`HttpMessage` provides a set of methods for standard header access. With
+these, the header name and value are each `String` values.
 
 ```scala
-import scala.language.implicitConversions
-
 import scamper.http.RequestMethod.Registry.Post
-import scamper.http.{ stringToUri, tupleToHeader }
 
-val req = Post("/api/users").setHeaders("Content-Type" -> "application/json")
+val req = Post("/api/users").setHeader("Content-Type", "application/json")
 
 val contentType: Option[String] = req.getHeaderValue("Content-Type")
 ```
 
-Although this gets the job done, there are classes and conversions defined in
-`scamper.http.headers` for specialized header access.
+There are also classes defined in `scamper.http.headers` for working with
+headers using their specialized value types.
 
-For example, here is `ContentType` with implementation details elided:
+For instance, `ContentType` provides access to the header value as `MediaType`.
+Here is the interface with implementation elided:
 
 ```scala
-/** Adds standardized access to Content-Type header. */
 class ContentType[T <: HttpMessage](message: T) extends AnyVal:
-  /** Tests for Content-Type header. */
   def hasContentType: Boolean
-
-  /** Gets Content-Type header value. */
   def contentType: MediaType
-
-  /** Gets optional Content-Type header value. */
   def contentTypeOption: Option[MediaType]
-
-  /** Creates new message with Content-Type header set to supplied value. */
-  def setContentType(value: MediaType): T
-
-  /** Creates new message with Content-Type header removed. */
+  def setContentType(value: MediaTypeParam): T
   def contentTypeRemoved: T
 ```
 
-By applying the `toContentType` conversion, you can work with the header using
-its specialized header type.
+There is a corresponding `toContentType` used to implicitly add the extension
+methods to HTTP messages.
 
 ```scala
 import scala.language.implicitConversions
 
 import scamper.http.RequestMethod.Registry.Post
 import scamper.http.headers.toContentType
-import scamper.http.stringToUri
-import scamper.http.types.MediaType
-
-val req = Post("/api/users").setContentType(MediaType("application/json"))
-println(req.contentType.typeName) // application
-println(req.contentType.subtypeName) // json
-```
-
-And, with conversions in `scamper.http.types`, you can implicitly convert values
-to header types.
-
-```scala
-import scala.language.implicitConversions
-
-import scamper.http.RequestMethod.Registry.Post
-import scamper.http.headers.toContentType
-import scamper.http.stringToUri
-import scamper.http.types.stringToMediaType
 
 val req = Post("/api/users").setContentType("application/json")
-println(req.contentType.typeName) // application
+println(req.contentType.typeName)    // application
 println(req.contentType.subtypeName) // json
 ```
 
-## Specialized Cookie Access
+## Working with Cookies
 
-In much the same way specialized access to headers is available, so too is
-the case for cookies. Specialized access is provided by classes and conversions
-in `scamper.http.cookies`.
+The `scamper.http.cookies` package provides type-based access to cookie headers.
 
 ### Request Cookies
 
 In `HttpRequest`, cookies are stringed together in the **Cookie** header. You
-can access the cookies in their _unbaked_ form using generalized header access.
-Or, you can access them using extension methods provided by `RequestCookies`
-with each cookie represented as `PlainCookie`.
+can access the cookies in their _unbaked_ form using standard header access. You
+can access them also using extension methods provided by `RequestCookies` with
+each cookie represented as `PlainCookie`.
 
 ```scala
 import scala.language.implicitConversions
 
 import scamper.http.RequestMethod.Registry.Get
 import scamper.http.cookies.{ PlainCookie, toRequestCookies }
-import scamper.http.stringToUri
 
 val req = Get("https://localhost:8080/motd").setCookies(
   PlainCookie("ID", "bG9zCg"), PlainCookie("Region", "SE-US")
@@ -185,22 +141,22 @@ val req = Get("https://localhost:8080/motd").setCookies(
 // Print name and value of both cookies
 req.cookies.foreach(cookie => println(s"${cookie.name}=${cookie.value}"))
 
-// Get cookies by name
+// Get cookie  by name
 val id: Option[PlainCookie] = req.getCookie("ID")
 val region: Option[PlainCookie] = req.getCookie("Region")
 
-// Get cookie values by name
+// Get cookie value  by name
 assert(req.getCookieValue("ID").contains("bG9zCg"))
 assert(req.getCookieValue("Region").contains("SE-US"))
 
-// Get unbaked cookies
+// Get unbaked cookie
 assert(req.getHeaderValue("Cookie").contains("ID=bG9zCg; Region=SE-US"))
 ```
 
 ### Response Cookies
 
-In `HttpResponse`, the cookies are a collection of **Set-Cookie** header values.
-Specialized access is provided by `ResponseCookies` with each cookie represented
+In `HttpResponse`, the cookies are a collection of **Set-Cookie** headers.
+Type-based access is provided by `ResponseCookies` with each cookie represented
 as `SetCookie`.
 
 ```scala
@@ -208,7 +164,6 @@ import scala.language.implicitConversions
 
 import scamper.http.ResponseStatus.Registry.Ok
 import scamper.http.cookies.{ SetCookie, toResponseCookies }
-import scamper.http.stringToEntity
 
 val res = Ok("There is an answer.").setCookies(
   SetCookie("ID", "bG9zCg", path = Some("/motd"), secure = true),
@@ -218,15 +173,15 @@ val res = Ok("There is an answer.").setCookies(
 // Print both cookies
 res.cookies.foreach(println)
 
-// Get cookies by name
+// Get cookie by name
 val id: Option[SetCookie] = res.getCookie("ID")
 val region: Option[SetCookie] = res.getCookie("Region")
 
-// Get attributes of ID cookie
+// Get cookie attributes
 val path: String = id.flatMap(_.path).getOrElse("/")
 val secure: Boolean = id.map(_.secure).getOrElse(false)
 
-// Get cookie values by name
+// Get cookie value by name
 assert(res.getCookieValue("ID").contains("bG9zCg"))
 assert(res.getCookieValue("Region").contains("SE-US"))
 
@@ -235,9 +190,9 @@ assert(res.getHeaderValue("Set-Cookie").contains("ID=bG9zCg; Path=/motd; Secure"
 assert(res.getHeaderValues("Set-Cookie").size == 2)
 ```
 
-_**Note:** Each response cookie is presented in its own **Set-Cookie** header.
-Whereas `getHeaderValue()` retrieves the first header value only,
-`getHeaderValues()` collects all header values into a `Seq[String]`._
+Each response cookie is presented in its own **Set-Cookie** header. Whereas
+`getHeaderValue()` retrieves the first header value only, `getHeaderValues()`
+collects all header values into a `Seq[String]`.
 
 ## Message Body
 
@@ -250,12 +205,8 @@ When building a message, use an `Entity` factory to create the body. For
 example, you can create a message with text content.
 
 ```scala
-import scala.language.implicitConversions
-
 import scamper.http.Entity
 import scamper.http.ResponseStatus.Registry.Ok
-import scamper.http.headers.toContentType
-import scamper.http.types.stringToMediaType
 
 val htmlBody = Entity("""
 <!DOCTYPE html>
@@ -268,37 +219,29 @@ val htmlBody = Entity("""
   </body>
 </html>
 """)
-val res = Ok(htmlBody).setContentType("text/html; charset=utf-8")
+val res = Ok(htmlBody).setHeader("Content-Type", "text/html; charset=utf-8")
 ```
 
 Or, create a message using file content.
 
 ```scala
-import scala.language.implicitConversions
-
 import java.io.File
 import scamper.http.Entity
 import scamper.http.ResponseStatus.Registry.Ok
-import scamper.http.headers.toContentType
-import scamper.http.types.stringToMediaType
 
 val fileBody = Entity(File("./index.html"))
-val res = Ok(fileBody).setContentType("text/html; charset=utf-8")
+val res = Ok(fileBody).setHeader("Content-Type", "text/html; charset=utf-8")
 ```
 
-There are implicit conversions available for common entity types, so you aren't
-required to create them explicitly.
+For standard entity types, you aren't required to explicity construct the
+entity.
 
 ```scala
-import scala.language.implicitConversions
-
 import java.io.File
 import scamper.http.ResponseStatus.Registry.Ok
-import scamper.http.fileToEntity
-import scamper.http.headers.toContentType
-import scamper.http.types.stringToMediaType
 
-val res = Ok(File("./index.html")).setContentType("text/html; charset=utf-8")
+val res = Ok(File("./index.html"))
+  .setHeader("ContentType", "text/html; charset=utf-8")
 ```
 
 ### Parsing Body
@@ -324,9 +267,7 @@ And, you can implement your own. Here's one for JSON powered by
 [Grapple](https://github.com/losizm/grapple):
 
 ```scala
-import scala.language.implicitConversions
-
-import grapple.json.{ Json, JsonInput, given }
+import grapple.json.{ *, given }
 
 import scamper.http.{ BodyParser, HttpMessage }
 import scamper.http.RequestMethod.Registry.Post
@@ -335,13 +276,17 @@ case class User(id: Int, name: String)
 
 // Define how to parse JSON body to user
 given BodyParser[User] with
-  given JsonInput[User] = json => User(json("id"), json("name"))
+  given JsonInput[User] =
+    case obj: JsonObject => User(obj.read("id"), obj.read("name"))
+    case _ => throw JsonExpectationError("Expected JSON object")
 
   def parse(message: HttpMessage): User =
-    Json.parse(message.body.data)
+    Json.parse(message.body.data).as[User]
 
 // Create test message with JSON body
-val request = Post("/users").setBody("""{ "id": 1000, "name": "lupita" }""")
+val request = Post("/users")
+  .setHeader("Content-Type", "application/json")
+  .setBody("""{ "id": 1000, "name": "lupita" }""")
 
 // Parse message as User
 val user = request.as[User]
@@ -362,12 +307,12 @@ import scamper.http.RequestMethod.Registry.Post
 import scamper.http.multipart.*
 
 // Build multipart form data with text and file content
-val song = Multipart(
-  Part("title", "Form Of Intellect"),
-  Part("artist", "Gang Starr"),
-  Part("album", "Step In The Arena"),
-  Part("media", File("/music/gang_starr/form_of_intellect.mp3"))
-)
+val song = MultipartBuilder()
+  .add("title", "Form of Intellect")
+  .add("artist", "Gang Starr")
+  .add("album", "Step in the Arena")
+  .add("media", File("/music/gang_starr/form_of_intellect.mp3"))
+  .toMultipart()
 
 // Create request with multipart body
 val req = Post("https://musiclibrary.example.com/songs").setMultipartBody(song)
@@ -399,8 +344,7 @@ def save(req: HttpRequest): Unit =
 ## Message Attributes
 
 Attributes are arbitrary key/value pairs associated with a message. They can be
-used in message processing; however, they are not included in the transmitted
-message.
+used in message processing and are not included in the transmitted messages.
 
 ```scala
 import scala.concurrent.duration.{ Deadline, DurationInt }
@@ -538,18 +482,14 @@ printf("Token: %s%n", req.bearer.token)
 **Scamper** provides `HttpClient` for sending requests and handling responses.
 
 ```scala
-import scala.language.implicitConversions
-
 import scamper.http.RequestMethod.Registry.Post
 import scamper.http.client.HttpClient
-import scamper.http.headers.toContentType
-import scamper.http.types.stringToMediaType
 
 val httpClient = HttpClient()
 
 val req = Post("https://localhost:8080/users")
-  .setContentType("application/json")
-  .setBody(s"""{ "id": 65534, "name": "nobody" }""")
+  .setHeader("Content-Type", "application/json")
+  .setBody("""{ "id": 65534, "name": "nobody" }""")
 
 // Send request and print response status
 httpClient.send(req) { res => println(res.status) }
@@ -561,9 +501,7 @@ standard HTTP request methods that can be used instead of explicitly building
 the request first.
 
 ```scala
-import scala.language.implicitConversions
-
-import scamper.http.{ BodyParser, stringToUri }
+import scamper.http.BodyParser
 import scamper.http.client.HttpClient
 
 given BodyParser[String] = BodyParser.string()
@@ -584,13 +522,9 @@ You can also create a client using `ClientSettings`, which allows you to
 configure the client before creating it.
 
 ```scala
-import scala.language.implicitConversions
-
 import java.io.File
-import scamper.http.{ stringToEntity, stringToUri }
 import scamper.http.client.HttpClient
 import scamper.http.cookies.CookieStore
-import scamper.http.types.{ stringToContentCodingRange, stringToMediaRange }
 
 // Build client from settings
 val httpClient = HttpClient.settings()
@@ -641,10 +575,7 @@ You can supply a truststore in `trust`, as demonstrated in the previous example.
 Or, if greater control is required, you can supply a trust manager instead.
 
 ```scala
-import scala.language.implicitConversions
-
 import javax.net.ssl.TrustManager
-import scamper.http.stringToUri
 import scamper.http.client.ClientSettings
 
 class SingleSiteTrustManager(address: String) extends TrustManager {
@@ -710,9 +641,6 @@ executed in order, and response filters are executed in order.
 The client instance can also be used as a WebSocket client.
 
 ```scala
-import scala.language.implicitConversions
-
-import scamper.http.stringToUri
 import scamper.http.client.HttpClient
 
 HttpClient().websocket("ws://localhost:9090/hello") { session =>
@@ -795,12 +723,11 @@ import java.io.File
 
 import scala.language.implicitConversions
 
-import scamper.http.{ *, given }
-import scamper.http.RequestMethod.*
-import scamper.http.ResponseStatus.*
+import scamper.http.*
+import scamper.http.RequestMethod.Registry.*
+import scamper.http.ResponseStatus.Registry.*
 import scamper.http.headers.given
 import scamper.http.server.{ *, given }
-import scamper.http.types.{ *, given }
 ```
 
 ### Server Application
